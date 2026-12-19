@@ -1,0 +1,973 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+  <meta name="theme-color" content="#061D5C" />
+  <title>MutuAgri Ai — Smart Agro Quality & AI Guard</title>
+  <style>
+    :root{--navy-deep:#04133D;--blue-royal:#0A2E8A;--blue-electric:#1764FF;--cyan-neon:#00D2FF;--gold-rich:#FFB300;--gold-bright:#FFE047;--green-leaf:#16A34A;--green-lime:#22C55E;--red-alert:#EF4444;--purple-ai:#7C3AED;--bg-app-grad:linear-gradient(180deg,#EEF4FF 0%,#F7FAFF 55%,#ECFDF5 100%);--text-dark:#0F172A;--text-soft:#475569;--radius-lg:22px;--app-font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif;--app-font-size:16px;--app-heading-weight:900;--bg-overlay-alpha:.86;--card-bg-color:rgba(255,255,255,.96);--card-title-color:#04133D;--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px)}
+    html{font-size:var(--app-font-size);width:100%;min-height:100%;overflow-x:hidden}*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+    body{font-family:var(--app-font-family);background:var(--bg-app-grad);color:var(--text-dark);width:100%;min-height:100vh;overflow-x:hidden}
+    h1,h2,h3,h4,.brand-title,.section-title{font-weight:var(--app-heading-weight)}
+    .app-shell{width:100%;min-height:100vh;position:relative;display:flex;flex-direction:column;overflow-x:hidden}
+    .app-bg-layer,.app-bg-overlay{position:fixed;inset:0;pointer-events:none;display:none}.app-bg-layer{background-size:cover;background-position:center;z-index:0}.app-bg-overlay{background:rgba(241,246,255,var(--bg-overlay-alpha));z-index:1}
+    .splash-overlay{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;flex-direction:column;background-size:cover;background-position:center;color:#fff;text-align:center;padding:24px;transition:opacity .35s}.splash-overlay.show{display:flex}
+    .splash-scrim{position:absolute;inset:0;background:rgba(4,19,61,.58);backdrop-filter:blur(3px)}.splash-inner{position:relative;z-index:2}
+    .splash-logo-ring{display:inline-block;padding:5px;border-radius:32px;background:linear-gradient(135deg,var(--gold-bright),var(--cyan-neon),var(--green-lime));box-shadow:0 0 40px rgba(0,210,255,.55);animation:floatLogo 2.4s ease-in-out infinite}.splash-logo-ring img{width:112px;height:112px;border-radius:27px;object-fit:cover;display:block;background:var(--navy-deep)}
+    .splash-title{margin-top:16px;font-size:1.8rem;font-weight:900}.splash-title span{color:var(--gold-bright)}.splash-sub{margin-top:6px;font-size:.88rem;color:#DBEAFE;font-weight:600}
+    .splash-loader{margin:22px auto 0;width:150px;height:5px;border-radius:999px;background:rgba(255,255,255,.2);overflow:hidden}.splash-loader-bar{width:55%;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--gold-bright),var(--cyan-neon));animation:splashSlide 1.2s ease-in-out infinite}
+    @keyframes splashSlide{0%{transform:translateX(-100%)}100%{transform:translateX(220%)}}@keyframes floatLogo{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+    .top-header{width:100%;background:linear-gradient(135deg,var(--navy-deep),var(--blue-royal) 55%,var(--blue-electric));color:#fff;padding:max(14px,calc(var(--safe-top) + 8px)) 12px 14px;border-radius:0 0 24px 24px;display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;z-index:50;box-shadow:0 10px 26px rgba(4,19,61,.28)}
+    .top-header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--gold-rich),var(--cyan-neon),var(--green-lime),var(--gold-rich));background-size:200% 100%;animation:shimmerBar 4s linear infinite}@keyframes shimmerBar{0%{background-position:0 50%}100%{background-position:200% 50%}}
+    .hamburger-btn{width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.14);color:#fff;font-size:1.3rem;font-weight:900;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+    .brand-wrap{display:flex;align-items:center;gap:8px;min-width:0;flex:1;cursor:pointer}.brand-logo-ring{position:relative;padding:2.5px;border-radius:14px;background:linear-gradient(135deg,var(--gold-bright),var(--cyan-neon));display:flex;flex-shrink:0}.brand-logo{width:38px;height:38px;border-radius:11px;object-fit:cover;background:var(--navy-deep);display:block}
+    .logo-net-dot{position:absolute;right:-2px;bottom:-2px;width:11px;height:11px;border-radius:50%;border:2px solid #061D5C;background:#22C55E;box-shadow:0 0 8px #22C55E}.logo-net-dot.offline{background:#EF4444;box-shadow:0 0 8px #EF4444}
+    .brand-title{font-size:1.05rem;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.brand-title span{color:var(--gold-bright)}.brand-sub{font-size:.65rem;color:#CBE4FF;margin-top:2px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .campus-col{display:flex;flex-direction:column;gap:3px;justify-content:center;flex-shrink:0;padding-left:4px}.campus-row-item{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:2px 6px;border-radius:8px}.campus-mini-img{width:18px;height:18px;border-radius:4px;object-fit:contain;background:#fff}.campus-mini-txt{font-size:.62rem;font-weight:900;letter-spacing:.5px;color:#FFE047}
+    .drawer-backdrop{position:fixed;inset:0;background:rgba(4,19,61,.62);backdrop-filter:blur(4px);z-index:120;display:none}.drawer-backdrop.open{display:block}
+    .hamburger-drawer{position:fixed;top:0;left:0;bottom:0;width:min(84vw,320px);background:#fff;z-index:125;transform:translateX(-105%);transition:transform .26s cubic-bezier(0.4,0,0.2,1);display:flex;flex-direction:column;box-shadow:12px 0 36px rgba(4,19,61,.3)}.hamburger-drawer.open{transform:translateX(0)}
+    .drawer-head{background:linear-gradient(135deg,var(--navy-deep),var(--blue-royal),var(--blue-electric));color:#fff;padding:max(20px,calc(var(--safe-top) + 12px)) 16px 18px;display:flex;align-items:center;gap:12px}.drawer-avatar{width:50px;height:50px;border-radius:15px;object-fit:cover;border:2px solid var(--gold-bright);background:var(--navy-deep);flex-shrink:0}.drawer-body{flex:1;overflow-y:auto;padding:14px 12px}
+    .drawer-item{width:100%;border:1px solid #E2E8F0;background:#F8FAFC;border-radius:14px;padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;gap:12px;text-align:left;font-family:inherit;font-size:.9rem;font-weight:800;color:var(--navy-deep);cursor:pointer}.drawer-item:active{background:#EFF6FF}.drawer-item.active{background:linear-gradient(135deg,#EFF6FF,#F5F3FF);border-color:#93C5FD;color:var(--blue-royal)}
+    .creator-active-bar{width:100%;background:linear-gradient(90deg,#7C3AED,#EC4899,#F59E0B);color:#fff;padding:8px 14px;font-size:.75rem;font-weight:800;display:none;align-items:center;justify-content:space-between;gap:8px;z-index:45;position:relative}.creator-active-bar.show{display:flex}
+    .main-content{flex:1;width:100%;padding:14px 14px calc(24px + var(--safe-bottom));position:relative;z-index:2}.main-content.auth-mode{padding:20px 16px 28px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(160deg,var(--navy-deep),var(--blue-royal) 52%,#07205E);position:relative;overflow:hidden}
+    .screen{display:none}.screen.active{display:block;animation:slideInLeft .24s cubic-bezier(0.16,1,0.3,1) forwards}@keyframes slideInLeft{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:translateX(0)}}
+    .card{background-color:var(--card-bg-color);background-size:cover;background-position:center;border-radius:var(--radius-lg);padding:16px;box-shadow:0 8px 24px rgba(10,46,138,.08);border:1px solid rgba(255,255,255,.9);margin-bottom:13px;position:relative}
+    .card-accent-blue{border-top:4px solid var(--blue-electric)}.card-accent-gold{border-top:4px solid var(--gold-rich)}.card-accent-green{border-top:4px solid var(--green-leaf)}.card-accent-purple{border-top:4px solid var(--purple-ai)}.card-accent-cyan{border-top:4px solid #06B6D4}.card-accent-orange{border-top:4px solid #F97316}
+    .subpage-header{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card-bg-color);border-radius:18px;padding:11px 14px;margin-bottom:13px;box-shadow:0 6px 18px rgba(10,46,138,.08);border:1px solid #DBEAFE}.subpage-left{display:flex;align-items:center;gap:10px;min-width:0;flex:1}.sub-back-btn{border:none;background:linear-gradient(135deg,var(--blue-royal),var(--blue-electric));color:#fff;border-radius:12px;padding:8px 12px;font-size:.78rem;font-weight:800;font-family:inherit;cursor:pointer;flex-shrink:0}.subpage-title{font-size:.96rem;font-weight:900;color:var(--navy-deep);line-height:1.2}.subpage-sub{font-size:.71rem;color:var(--text-soft);font-weight:600;margin-top:2px}
+    .card-hero{background-size:cover;background-position:center;color:#fff;border:none;overflow:hidden;box-shadow:0 14px 32px rgba(14,66,196,.3);min-height:140px}.hero-scrim{position:absolute;inset:0;background:linear-gradient(135deg,rgba(4,19,61,.72),rgba(10,46,138,.58));pointer-events:none;z-index:1}.hero-user-row{display:flex;align-items:center;gap:12px;margin-bottom:8px}.hero-user-ring{padding:2.5px;border-radius:18px;background:linear-gradient(135deg,var(--gold-bright),var(--cyan-neon));flex-shrink:0;cursor:pointer}.hero-user-photo{width:56px;height:56px;border-radius:15px;object-fit:cover;display:block;background:var(--navy-deep)}
+    .menu-grid-4x4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.grid-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;border:1px solid #DBEAFE;border-radius:16px;padding:10px 4px;text-align:center;box-shadow:0 4px 14px rgba(10,46,138,0.06);cursor:pointer;transition:transform .15s}.grid-tile:active{transform:scale(0.94)}.grid-tile-icon{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:6px}.grid-tile-label{font-size:0.68rem;font-weight:800;color:var(--navy-deep);line-height:1.2}
+    .section-title{font-size:1rem;color:var(--card-title-color);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}.title-icon{display:inline-flex;align-items:center;gap:8px}.icon-pill{width:36px;height:36px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.05rem}
+    .pill-blue{background:#DBEAFE;color:#1D4ED8}.pill-gold{background:#FEF3C7;color:#D97706}.pill-green{background:#DCFCE7;color:#15803D}.pill-purple{background:#EDE9FE;color:#6D28D9}.pill-cyan{background:#CFFAFE;color:#0E7490}.pill-orange{background:#FFEDD5;color:#C2410C}
+    .muted{color:var(--text-soft);font-size:.84rem;line-height:1.5}.announce-card{background:#FFFBEB;border:1.5px solid #FCD34D;border-left:5px solid #D97706;border-radius:16px;padding:12px 14px;margin-bottom:13px;font-size:.83rem;color:#78350F;line-height:1.45}.alert-danger-card{background:#FEF2F2;border:1.5px solid #FCA5A5;border-left:5px solid #DC2626;border-radius:16px;padding:12px 14px;margin-bottom:12px;font-size:.82rem;color:#991B1B;line-height:1.48}
+    .sensor-live-box{border-radius:15px;padding:11px 13px;margin-bottom:11px;background:#04133D;color:#E0F2FE;font-size:.8rem;display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid rgba(0,210,255,.35)}.sensor-pulse{width:10px;height:10px;border-radius:50%;background:#64748B;display:inline-block;margin-right:6px}.sensor-pulse.on{background:#22C55E;box-shadow:0 0 10px #22C55E;animation:pulseDot 1s infinite}@keyframes pulseDot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.7}}
+    .cam-preview-box{border-radius:16px;overflow:hidden;background:#0F172A;margin-bottom:10px;border:2px solid #38BDF8;display:none}.cam-preview-box video,.cam-preview-box img{width:100%;max-height:240px;object-fit:cover;display:block}
+    .check-item{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:12px;background:#F8FAFC;border:1px solid #E2E8F0;margin-bottom:7px;font-size:.82rem;font-weight:700;cursor:pointer}.commodity-box{background:linear-gradient(135deg,#EFF6FF,#F0FDF4);border:1.5px solid #93C5FD;border-radius:16px;padding:12px;margin-bottom:12px}
+    .chat-box{max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:9px;margin-bottom:12px;padding:4px}.chat-msg{padding:11px 13px;border-radius:16px;font-size:.83rem;line-height:1.5;max-width:90%}.chat-user{align-self:flex-end;background:linear-gradient(135deg,var(--blue-royal),var(--blue-electric));color:#fff;border-bottom-right-radius:4px}.chat-ai{align-self:flex-start;background:#F8FAFC;border:1.5px solid #DBEAFE;color:var(--text-dark);border-bottom-left-radius:4px}
+    .creator-banner{border-radius:18px;padding:14px;color:#fff;display:flex;align-items:stretch;gap:13px;margin-bottom:14px;box-shadow:0 10px 24px rgba(10,46,138,.25)}.creator-photo-wrap{width:96px;min-height:112px;border-radius:16px;padding:3px;background:linear-gradient(135deg,var(--gold-bright),var(--cyan-neon));flex-shrink:0;display:flex}.creator-photo{width:100%;height:100%;border-radius:13px;object-fit:cover;object-position:top center;display:block;background:var(--gold-rich)}.creator-text-col{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}.creator-name{font-size:1.1rem;font-weight:900;color:var(--gold-bright);line-height:1.2}.creator-role{font-size:.77rem;color:#E0F2FE;font-weight:600;line-height:1.42;margin-top:4px}
+    .edu-timeline{position:relative;padding-left:22px;margin-top:8px}.edu-timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:12px;width:3px;border-radius:999px;background:linear-gradient(180deg,var(--blue-electric),#22C55E,var(--gold-rich),#7C3AED)}.edu-item{position:relative;margin-bottom:11px;padding:11px 13px;border-radius:14px;background:#F8FAFC;border:1px solid #E2E8F0}.edu-dot{position:absolute;left:-21px;top:15px;width:14px;height:14px;border-radius:50%;border:2.5px solid #fff}.edu-uni .edu-dot{background:#1764FF}.edu-sma .edu-dot{background:#16A34A}.edu-smp .edu-dot{background:#D97706}.edu-sd .edu-dot{background:#7C3AED}.edu-level{font-size:.72rem;font-weight:800;text-transform:uppercase}.edu-school{font-size:.9rem;font-weight:800;color:var(--navy-deep);margin-top:2px}.edu-detail{font-size:.78rem;color:var(--text-soft);margin-top:2px;line-height:1.4}
+    .star-row{display:flex;gap:8px;margin:8px 0 12px;justify-content:center}.star-btn{font-size:1.8rem;border:none;background:#F1F5F9;border-radius:14px;width:48px;height:48px;cursor:pointer;color:#CBD5E1;display:inline-flex;align-items:center;justify-content:center}.star-btn.lit{background:#FEF3C7;color:#F59E0B;transform:scale(1.06)}
+    .auth-logo-box{text-align:center;margin-bottom:18px;position:relative;z-index:2}.auth-ring-wrap{display:inline-block;padding:4px;border-radius:28px;background:linear-gradient(135deg,var(--gold-bright),var(--cyan-neon),var(--green-lime));box-shadow:0 0 32px rgba(0,210,255,.45);animation:floatLogo 3.5s ease-in-out infinite}.auth-logo-box img{width:96px;height:96px;border-radius:24px;object-fit:cover;background:var(--navy-deep);display:block}.auth-logo-box h1{margin-top:12px;font-size:1.65rem;color:#fff}.auth-logo-box h1 span{color:var(--gold-bright)}.identity-pill{display:inline-block;margin-top:6px;padding:5px 14px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,224,71,.45);color:var(--gold-bright);font-size:.76rem;font-weight:800}.auth-card{position:relative;z-index:2;background:rgba(255,255,255,.97);border-radius:24px;padding:18px;box-shadow:0 20px 45px rgba(0,0,0,.32)}
+    .tabs{display:grid;grid-template-columns:1fr 1fr;background:#E2E8F0;padding:5px;border-radius:15px;margin-bottom:14px}.tabs.tabs-8{grid-template-columns:repeat(4,1fr);gap:4px}.tab-btn{border:none;background:transparent;padding:8px 4px;border-radius:11px;font-weight:800;font-size:.72rem;color:var(--text-soft);cursor:pointer;font-family:inherit}.tab-btn.active{background:linear-gradient(135deg,var(--blue-royal),var(--blue-electric));color:#fff}
+    .fg{margin-bottom:10px}.fl{display:flex;align-items:center;gap:5px;font-size:.8rem;font-weight:800;color:var(--card-title-color);margin-bottom:5px}.fh{font-weight:600;color:var(--text-soft);font-size:.72rem}.ic{width:100%;padding:10px 12px;border-radius:13px;border:1.5px solid #CBD5E1;font-size:.9rem;font-weight:600;background:#F8FAFC;color:var(--text-dark);outline:none;font-family:inherit}.ic:focus{border-color:var(--blue-electric);background:#fff;box-shadow:0 0 0 4px rgba(23,100,255,.14)}.code-area{font-family:monospace;font-size:.78rem;background:#0F172A;color:#E2E8F0;border-color:#334155}
+    .pc{background:#fff;border:1.5px solid #DBEAFE;border-radius:16px;padding:11px}.pc.p-gold{border-color:#FDE68A}.pc.p-orange{border-color:#FED7AA}.pc.p-cyan{border-color:#BAE6FD}.pc.p-green{border-color:#BBF7D0}
+    .btn{width:100%;border:none;border-radius:15px;padding:12px 15px;font-size:.9rem;font-weight:800;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:transform .14s,opacity .2s}.btn:active{transform:scale(.97)}.btn:disabled{opacity:.55;cursor:not-allowed}
+    .btn-primary{background:linear-gradient(135deg,var(--blue-royal),var(--blue-electric));color:#fff}.btn-gold{background:linear-gradient(135deg,var(--gold-bright),var(--gold-rich));color:#1E1500}.btn-green{background:linear-gradient(135deg,#15803D,#22C55E);color:#fff}.btn-cyan{background:linear-gradient(135deg,#0284C7,#06B6D4);color:#fff}.btn-ai-glow{background:linear-gradient(135deg,var(--blue-royal),#6D28D9 50%,#00B4FF);color:#fff}.btn-creator{background:linear-gradient(135deg,#7C3AED,#EC4899);color:#fff}.btn-outline{background:#fff;color:var(--blue-royal);border:1.5px solid #93C5FD}.btn-danger{background:#FEE2E2;color:#B91C1C}.btn-sm{padding:7px 12px;font-size:.77rem;border-radius:10px;width:auto}
+    .stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:4px}.stat-box{border-radius:18px;padding:14px;color:#fff}.stat-blue{background:linear-gradient(135deg,var(--blue-royal),var(--blue-electric))}.stat-gold{background:linear-gradient(135deg,#D97706,var(--gold-rich))}.stat-green{background:linear-gradient(135deg,#15803D,#22C55E)}.stat-purple{background:linear-gradient(135deg,#5B21B6,#0EA5E9)}.stat-label{font-size:.74rem;font-weight:700;opacity:.92}.stat-val{font-size:1.45rem;font-weight:900;margin-top:5px}
+    .stat-box-light{background:#F8FAFC;border:1.5px solid #E2E8F0;border-radius:14px;padding:11px}.stat-box-light .stat-label{color:var(--text-soft)}.stat-box-light .stat-val{color:var(--navy-deep);font-size:1.08rem}
+    .ig{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grade-banner{border-radius:16px;padding:12px 14px;color:#fff;display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.grade-banner.gb-good{background:linear-gradient(135deg,#15803D,#22C55E)}.grade-banner.gb-warn{background:linear-gradient(135deg,#D97706,#F59E0B)}.grade-banner.gb-bad{background:linear-gradient(135deg,#B91C1C,#EF4444)}
+    .result-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.var-btn{text-align:left;background:#fff;border:2px solid #E2E8F0;border-radius:18px;padding:13px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;font-family:inherit}.var-btn.selected{transform:translateY(-2px);border-color:var(--blue-electric);box-shadow:0 8px 20px rgba(23,100,255,.22)}.var-name{font-size:.76rem;font-weight:800;color:var(--text-soft)}.var-value{font-size:1.3rem;font-weight:900;color:var(--navy-deep);margin:5px 0 6px}.mini-bar-bg{width:100%;height:6px;border-radius:999px;background:rgba(15,23,42,.08);overflow:hidden;margin-bottom:7px}.mini-bar-fill{height:100%;border-radius:999px;transition:width .6s}.var-tap{font-size:.71rem;font-weight:800;color:var(--blue-electric)}
+    .explain-box{margin-top:12px;padding:14px;border-radius:16px;background:#EFF6FF;border:1px solid #BFDBFE;border-left:5px solid var(--blue-electric);font-size:.85rem;line-height:1.55;color:#0F172A}.explain-box strong{color:var(--blue-royal);display:block;margin-bottom:4px;font-size:.9rem}
+    .badge{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;font-size:.73rem;font-weight:800}.badge-good{background:#DCFCE7;color:#15803D;border:1px solid #86EFAC}.badge-warn{background:#FEF3C7;color:#B45309;border:1px solid #FDE68A}.badge-bad{background:#FEE2E2;color:#B91C1C;border:1px solid #FCA5A5}.badge-blue{background:#DBEAFE;color:#1D4ED8;border:1px solid #93C5FD}.badge-ai{background:linear-gradient(90deg,#EDE9FE,#DBEAFE);color:#5B21B6;border:1px solid #C4B5FD}
+    .ai-box{border:2px solid #93C5FD}.ai-section{padding:13px;border-radius:15px;background:#fff;border:1px solid #E2E8F0;margin-top:10px;border-left:4px solid #1764FF}.ai-section h4{font-size:.87rem;font-weight:800;color:var(--navy-deep);margin-bottom:6px}.ai-section p{font-size:.84rem;line-height:1.58;color:#334155}
+    .history-item{border:1.5px solid #E2E8F0;border-left:5px solid var(--blue-electric);border-radius:16px;padding:12px;margin-bottom:10px;background:#fff}.history-item.h-good{border-left-color:var(--green-leaf)}.history-item.h-warn{border-left-color:var(--gold-rich)}.history-item.h-bad{border-left-color:var(--red-alert)}
+    .history-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px}.history-meta{font-size:.74rem;color:var(--text-soft);font-weight:600}.history-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}.chip{font-size:.72rem;background:#EFF6FF;border:1px solid #DBEAFE;padding:4px 8px;border-radius:8px;font-weight:700;color:#1E3A8A}
+    .media-row{display:flex;align-items:center;gap:10px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px;padding:10px;margin-bottom:10px}.media-thumb{width:48px;height:48px;border-radius:10px;object-fit:cover;background:#E2E8F0;border:1px solid #CBD5E1;flex-shrink:0}
+    .crop-stage-wrap{background:#0F172A;border-radius:16px;padding:10px;display:flex;justify-content:center;align-items:center;margin-bottom:12px;overflow:hidden}#cropCanvas{max-width:100%;border-radius:10px;touch-action:none;cursor:grab;background:#1E293B}
+    .toast{position:fixed;top:max(74px,calc(var(--safe-top) + 64px));left:50%;transform:translateX(-50%);max-width:440px;width:calc(100% - 32px);background:linear-gradient(135deg,var(--navy-deep),var(--blue-royal));border:1px solid rgba(0,210,255,.4);color:#fff;padding:12px 16px;border-radius:14px;font-size:.84rem;font-weight:700;z-index:999;display:none;text-align:center}.toast.show{display:block;animation:slideInLeft .2s}
+    .modal-backdrop{position:fixed;inset:0;background:rgba(4,19,61,.65);backdrop-filter:blur(4px);z-index:100;display:none;align-items:flex-end;justify-content:center}.modal-backdrop.open{display:flex}
+    .modal-sheet{width:100%;max-height:88vh;overflow-y:auto;background:#fff;border-radius:26px 26px 0 0;padding:20px 18px max(28px,var(--safe-bottom));animation:slideInLeft .22s}
+    .modal-center{align-items:center;padding:16px}.modal-center .modal-sheet{border-radius:24px;max-width:430px}
+    .divider{height:1px;background:#E2E8F0;margin:14px 0}.spinner{width:18px;height:18px;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:inline-block}@keyframes spin{to{transform:rotate(360deg)}}
+    .guide-step{display:flex;gap:11px;margin-bottom:12px;align-items:flex-start;padding:10px;border-radius:14px;background:#F8FAFC;border:1px solid #E2E8F0}.step-num{width:28px;height:28px;border-radius:10px;background:linear-gradient(135deg,var(--blue-royal),var(--blue-electric));color:var(--gold-bright);font-weight:900;font-size:.82rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .sni-card{border-radius:14px;padding:11px 12px;margin-bottom:9px;background:#F8FAFC;border:1.5px solid #DBEAFE}
+    .about-list-item{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:14px;background:#F8FAFC;border:1px solid #E2E8F0;margin-bottom:8px;font-size:.82rem;line-height:1.48}
+    .user-profile-header{text-align:center;padding:18px 14px;background:linear-gradient(135deg,#EFF6FF,#F0FDF4);border-radius:20px;border:1.5px solid #BFDBFE;margin-bottom:14px}
+    .user-profile-ring{display:inline-block;padding:4px;border-radius:26px;background:linear-gradient(135deg,var(--gold-bright),var(--cyan-neon));box-shadow:0 0 20px rgba(0,210,255,.3);margin-bottom:10px}
+    .user-profile-img{width:84px;height:84px;border-radius:22px;object-fit:cover;display:block;background:var(--navy-deep)}
+    .user-detail-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #F1F5F9;font-size:.86rem}.user-detail-label{color:var(--text-soft);font-weight:600}.user-detail-val{font-weight:800;color:var(--navy-deep)}
+    #printReportArea{display:none}@media print{body *{visibility:hidden!important}#printReportArea,#printReportArea *{visibility:visible!important}#printReportArea{display:block!important;position:absolute;left:0;top:0;width:100%;padding:20px;background:#fff;color:#000;font-family:Arial,sans-serif}}
+  </style>
+  <style id="devCustomStyleTag"></style>
+</head>
+<body>
+<div id="printReportArea"></div>
+<div id="splashOverlay" class="splash-overlay"><div class="splash-scrim"></div><div class="splash-inner"><div class="splash-logo-ring"><img id="splashLogo" src="" alt="Splash" /></div><div class="splash-title" id="splashBrandTitle">MutuAgri <span>Ai</span></div><div class="splash-sub" id="splashSubText">Smart Agro Quality &amp; AI Guard</div><div class="splash-loader"><div class="splash-loader-bar"></div></div></div></div>
+
+<div id="drawerBackdrop" class="drawer-backdrop" onclick="closeHamburgerMenu()"></div>
+<aside id="hamburgerDrawer" class="hamburger-drawer">
+  <div class="drawer-head"><img id="drawerUserAvatar" class="drawer-avatar" src="" alt="Foto" /><div style="min-width:0;flex:1;"><div id="drawerUserName" style="font-weight:900;font-size:.98rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Pengguna</div><div id="drawerUserEmail" style="font-size:.73rem;color:#CBE4FF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">-</div></div></div>
+  <div class="drawer-body">
+    <button type="button" class="drawer-item" id="navDrawer-home" onclick="navTo('home')"><span>🏠</span><span>Menu Utama</span></button>
+    <button type="button" class="drawer-item" id="navDrawer-profile" onclick="navTo('profile')"><span>👤</span><span>Profil Pengguna</span></button>
+    <button type="button" class="drawer-item" id="navDrawer-predict" onclick="navTo('predict')"><span>🌾</span><span>Prediksi &amp; Stok Mutu</span></button>
+    <button type="button" class="drawer-item" id="navDrawer-history" onclick="navTo('history')"><span>🕒</span><span>Riwayat &amp; Notifikasi</span></button>
+    <button type="button" class="drawer-item" id="navDrawer-guide" onclick="navTo('guide')"><span>📖</span><span>Panduan SNI &amp; AI</span></button>
+    <button type="button" class="drawer-item" id="navDrawer-settings" onclick="navTo('settings')"><span>⚙️</span><span>Setelan Aplikasi</span></button>
+    <button type="button" class="drawer-item" id="navDrawer-about" onclick="navTo('about')"><span>ℹ️</span><span>Tentang Pengembang</span></button>
+    <div class="divider"></div>
+    <button type="button" class="drawer-item" style="color:#B91C1C;background:#FEF2F2;border-color:#FECACA;" onclick="closeHamburgerMenu();handleLogout()"><span>🚪</span><span>Keluar Akun (Logout)</span></button>
+  </div>
+</aside>
+
+<div class="app-shell">
+  <div id="appBgLayer" class="app-bg-layer"></div>
+  <div id="appBgOverlay" class="app-bg-overlay"></div>
+
+  <header id="appHeader" class="top-header" style="display:none;">
+    <button type="button" class="hamburger-btn" onclick="openHamburgerMenu()" aria-label="Menu">☰</button>
+    <div class="brand-wrap" onclick="handleSecretTap()">
+      <div class="brand-logo-ring"><img id="headerLogo" class="brand-logo" src="" alt="Logo" /><span id="logoNetDot" class="logo-net-dot" title="Koneksi Internet"></span></div>
+      <div style="min-width:0;"><div class="brand-title" id="hdrBrandTitle">MutuAgri <span>Ai</span></div><div class="brand-sub" id="hdrBrandSub">Smart Agro Quality &amp; AI Guard</div></div>
+    </div>
+    <div class="campus-col">
+      <div class="campus-row-item"><img id="headerLogoUts" class="campus-mini-img" src="" alt="UTS" /><span class="campus-mini-txt">UTS</span></div>
+      <div class="campus-row-item"><img id="headerLogoTip" class="campus-mini-img" src="" alt="TIP" /><span class="campus-mini-txt">TIP</span></div>
+    </div>
+  </header>
+
+  <div id="creatorActiveBar" class="creator-active-bar">
+    <span>👑 Mode Pengembang Aktif</span>
+    <div style="display:flex;gap:5px;"><button type="button" class="btn btn-sm" style="background:#FFE047;color:#1E1500;padding:4px 8px;" onclick="pushConfigToCloud()">☁️ Terbitkan</button><button type="button" class="btn btn-sm" style="background:#fff;color:#6D28D9;padding:4px 8px;" onclick="openCreatorStudio()">Studio Editor</button><button type="button" class="btn btn-sm" style="background:rgba(0,0,0,.3);color:#fff;padding:4px 8px;" onclick="lockCreatorMode()">Kunci</button></div>
+  </div>
+  <div id="toast" class="toast"></div>
+
+  <main id="mainContent" class="main-content auth-mode">
+    <section id="screen-auth" class="screen active">
+      <div class="auth-logo-box"><div class="auth-ring-wrap"><img id="authLogo" src="" alt="Logo" /></div><h1 id="authBrandTitle">MutuAgri <span>Ai</span></h1><div class="identity-pill" id="authIdentityPill">Agritech Cerdas • Multi-Komoditas v1.0</div><p id="authCreatorLine" style="margin-top:8px;font-size:.82rem;color:#CBE4FF;line-height:1.45;">Karya Bambang Irawan<br/>Pengendalian Mutu Pascapanen &amp; Analisis AI</p></div>
+      <div class="auth-card">
+        <div class="tabs"><button type="button" id="tabLogin" class="tab-btn active" onclick="switchAuthTab('login')">Masuk Akun</button><button type="button" id="tabRegister" class="tab-btn" onclick="switchAuthTab('register')">Daftar Akun</button></div>
+        <form id="loginForm" onsubmit="handleLogin(event)"><div class="fg"><label class="fl" style="color:#04133D;">Email Akun</label><input type="email" id="loginEmail" class="ic" placeholder="contoh@email.com" required /></div><div class="fg"><label class="fl" style="color:#04133D;">Password</label><input type="password" id="loginPassword" class="ic" placeholder="Masukkan password" required /></div><button type="submit" class="btn btn-primary">Masuk ke Aplikasi →</button></form>
+        <form id="registerForm" style="display:none;" onsubmit="handleRegister(event)"><div class="fg"><label class="fl" style="color:#04133D;">Nama Lengkap</label><input type="text" id="regName" class="ic" placeholder="Nama lengkap" required /></div><div class="fg"><label class="fl" style="color:#04133D;">Email</label><input type="email" id="regEmail" class="ic" placeholder="contoh@email.com" required /></div><div class="fg"><label class="fl" style="color:#04133D;">Password <span class="fh">(min. 6)</span></label><input type="password" id="regPassword" class="ic" minlength="6" placeholder="Buat password" required /></div><div class="fg"><label class="fl" style="color:#04133D;">Instansi / Gudang</label><input type="text" id="regOrg" class="ic" placeholder="Opsional" /></div><button type="submit" class="btn btn-gold">Daftar &amp; Mulai Sekarang →</button></form>
+      </div>
+    </section>
+
+    <section id="screen-home" class="screen">
+      <div id="homeAnnouncementBox" style="display:none;"></div>
+      <div id="homeHeroCard" class="card card-hero">
+        <div class="hero-scrim"></div>
+        <div style="position:relative;z-index:2;">
+          <div class="hero-user-row"><div class="hero-user-ring" onclick="navTo('profile')" title="Lihat Profil"><img id="homeUserPhoto" class="hero-user-photo" src="" alt="Foto" /></div><div style="min-width:0;flex:1;"><div style="font-size:.8rem;color:var(--gold-bright);font-weight:800;" id="greetingTime">Selamat Datang,</div><h2 style="font-size:1.25rem;margin:2px 0 0;line-height:1.22;" id="greetingName">Pengguna</h2></div></div>
+          <p id="homeHeroDesc" style="font-size:.82rem;color:#E0EEFF;line-height:1.48;"></p>
+        </div>
+      </div>
+      <div class="section-title" style="margin-top:16px;"><span class="title-icon"><span class="icon-pill pill-blue">🎛️</span>Menu Fitur Visual</span></div>
+      <div id="homeGrid4x4" class="menu-grid-4x4"></div>
+      <div id="customSlot-home"></div>
+    </section>
+
+    <section id="screen-profile" class="screen">
+      <div class="subpage-header"><div class="subpage-left"><button type="button" class="sub-back-btn" onclick="navTo('home')">← Beranda</button><div><div class="subpage-title">Profil Pengguna</div><div class="subpage-sub">Informasi identitas akun &amp; status aktif</div></div></div><span class="badge badge-good">Aktif</span></div>
+      <div class="card card-accent-blue">
+        <div class="user-profile-header"><div class="user-profile-ring"><img id="profViewPhoto" class="user-profile-img" src="" alt="Foto" /></div><h3 id="profViewName" style="color:var(--navy-deep);font-size:1.2rem;">Nama Pengguna</h3><p id="profViewOrg" style="font-size:.8rem;color:var(--text-soft);font-weight:700;margin-top:2px;">Instansi / Gudang</p><span class="badge badge-blue" style="margin-top:8px;">Pengguna Terverifikasi</span></div>
+        <div class="user-detail-row"><span class="user-detail-label">📧 Email</span><span id="profViewEmail" class="user-detail-val">-</span></div>
+        <div class="user-detail-row"><span class="user-detail-label">🏢 Instansi</span><span id="profViewOrg2" class="user-detail-val">-</span></div>
+        <div class="user-detail-row"><span class="user-detail-label">🆔 ID Akun</span><span id="profViewId" class="user-detail-val" style="font-family:monospace;font-size:.78rem;">-</span></div>
+        <div class="user-detail-row"><span class="user-detail-label">📅 Bergabung</span><span id="profViewJoined" class="user-detail-val">-</span></div>
+        <div class="user-detail-row" style="border-bottom:none;"><span class="user-detail-label">📊 Total Inspeksi</span><span id="profViewTotalInspections" class="user-detail-val" style="color:var(--blue-electric);font-size:1rem;">0 Data</span></div>
+        <button type="button" class="btn btn-outline" style="margin-top:12px;" onclick="openSubScreen('sub-set-account','settings')">✏️ Edit Profil di Setelan →</button>
+      </div>
+      <div id="customSlot-profile"></div>
+    </section>
+
+    <section id="screen-predict" class="screen">
+      <div class="subpage-header"><div class="subpage-left"><button type="button" class="sub-back-btn" onclick="navTo('home')">← Beranda</button><div><div class="subpage-title">Prediksi Mutu &amp; Stok Gudang</div><div class="subpage-sub">Pilih modul analisis pascapanen pertanian</div></div></div></div>
+      <div id="predictMenuSlotTop"></div>
+      <div id="menuCardResult" class="card card-accent-blue" style="display:none;cursor:pointer;" onclick="openSubScreen('sub-predict-result','predict')"><div style="display:flex;justify-content:space-between;align-items:center;"><div><strong style="color:var(--navy-deep);font-size:.95rem;">Hasil Prediksi Mutu Terakhir</strong><p class="muted" style="margin-top:2px;">Detail kadar air, cacat &amp; jamur</p></div><span class="badge badge-good">Lihat →</span></div></div>
+      <div id="menuCardAI" class="card ai-box" style="display:none;cursor:pointer;" onclick="openSubScreen('sub-predict-ai','predict')"><div style="display:flex;justify-content:space-between;align-items:center;"><div><strong style="color:var(--navy-deep);font-size:.95rem;">✨ Proyeksi Umur Simpan &amp; AI</strong><p class="muted" style="margin-top:2px;">Proyeksi 15–180 hari &amp; pengeringan</p></div><span class="badge badge-ai">Buka →</span></div></div>
+      <div id="predictMenuSlotBottom"></div>
+      <div id="customSlot-predict"></div>
+    </section>
+
+    <section id="sub-predict-sensor" class="screen">
+      <div class="subpage-header"><div class="subpage-left"><button type="button" class="sub-back-btn" onclick="goBackFromSubScreen()">← Kembali</button><div><div class="subpage-title">Sensor Otomatis</div><div class="subpage-sub">Kamera Visual AI, IoT, BLE &amp; Simulasi</div></div></div><span id="sensorBadgeSub" class="badge badge-blue">Siap</span></div>
+      <div class="card card-accent-cyan">
+        <div class="commodity-box"><div class="fg" style="margin-bottom:8px;"><label class="fl">1. Kategori Komoditas</label><select id="senCat" class="ic" onchange="onCategoryChange('sen')"></select></div><div class="fg" style="margin-bottom:0;"><label class="fl">2. Produk / Bahan Baku</label><select id="senProd" class="ic" onchange="onProductChange('sen')"></select></div><div id="senCustomWrap" style="display:none;margin-top:8px;"><input type="text" id="senCustomProd" class="ic" placeholder="Ketik nama komoditas..." /></div></div>
+        <div class="sensor-live-box"><div><span id="sensorPulseDot" class="sensor-pulse"></span><strong id="sensorStatusText">Sensor Belum Aktif</strong></div><span id="sensorLastRead" style="font-size:.72rem;color:#7DD3FC;">-</span></div>
+        <div class="fg"><label class="fl">Sumber Pembacaan Sensor</label><select id="sensorSourceSelect" class="ic" onchange="onSensorSourceChange()"><option value="camera">📷 Sensor Kamera (Analisis AI Visual)</option><option value="sim_safe">🧪 Simulasi: Kondisi Gudang Aman</option><option value="sim_risk">🧪 Simulasi: Lembab &amp; Berisiko Jamur</option><option value="iot_http">🌐 Sensor IoT Wi-Fi / Firebase URL (JSON)</option><option value="ble">📶 Bluetooth BLE (ESP32 Sensor)</option></select></div>
+        <div id="sensorCameraWrap" style="margin-bottom:12px;"><div id="camPreviewBox" class="cam-preview-box"><video id="sensorCamVideo" autoplay playsinline muted style="display:none;"></video><img id="sensorCamImg" src="" alt="Foto Sensor" style="display:none;" /></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;"><button type="button" id="btnOpenLiveCam" class="btn btn-primary btn-sm" style="flex:1;" onclick="toggleLiveCamera()">📷 Kamera Langsung</button><button type="button" id="btnSnapCam" class="btn btn-gold btn-sm" style="flex:1;display:none;" onclick="snapLiveCamera()">⚡ Jepret Foto</button><label class="btn btn-outline btn-sm" style="flex:1;cursor:pointer;">🖼️ Pilih Foto<input type="file" accept="image/*" capture="environment" style="display:none;" onchange="handleSensorPhotoUpload(event)" /></label></div><button type="button" id="btnAnalyzeCamAI" class="btn btn-ai-glow" style="display:none;" onclick="analyzeCameraWithAI()">✨ Identifikasi Foto (Analisis AI)</button></div>
+        <div id="sensorEndpointWrap" style="display:none;margin-bottom:10px;"><label class="fl">URL Sensor IoT</label><input type="url" id="sensorEndpointUrl" class="ic" placeholder="https://.../sensor_live.json" /></div>
+        <div id="sensorAutoControls"><label style="font-size:.79rem;font-weight:700;color:var(--text-soft);display:flex;align-items:center;gap:6px;margin-bottom:10px;"><input type="checkbox" id="sensorAutoSaveChk" /> Simpan otomatis hasil sensor ke Riwayat</label><div style="display:flex;gap:8px;"><button id="btnToggleSensor" type="button" class="btn btn-cyan" onclick="toggleAutoSensor()">📡 Aktifkan Auto-Sensor</button><button type="button" class="btn btn-outline btn-sm" onclick="readSensorOnce(true)">Baca 1x</button></div></div>
+        <div id="sensorThresholdAlert" style="display:none;margin-top:10px;"></div>
+        <div id="sensorLiveResultBox" style="display:none;margin-top:14px;"><div class="explain-box" style="margin-top:0;"><strong id="sensorLiveGradeTitle">Hasil Identifikasi</strong><div id="sensorLiveSummaryText"></div><div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="btn btn-primary btn-sm" onclick="openSubScreen('sub-predict-result','predict')">📊 Hasil Lengkap →</button><button type="button" class="btn btn-ai-glow btn-sm" onclick="openSubScreen('sub-predict-ai','predict')">✨ Analisis AI</button></div></div></div>
+      </div>
+    </section>
+
+    <section id="sub-predict-input" class="screen">
+      <div class="subpage-header"><div class="subpage-left"><button type="button" class="sub-back-btn" onclick="goBackFromSubScreen()">← Kembali</button><div><div class="subpage-title">Pilih Komoditas &amp; Prediksi</div><div class="subpage-sub">Prediksi Mutu Multi-Komoditas (Offline)</div></div></div><span class="badge badge-good">Offline</span></div>
+      <div class="card card-accent-gold"><form id="predictForm" onsubmit="runPrediction(event)"><div class="commodity-box"><div class="fg" style="margin-bottom:8px;"><label class="fl">1. Pilih Kategori Komoditas</label><select id="inCat" class="ic" onchange="onCategoryChange('in')"></select></div><div class="fg" style="margin-bottom:0;"><label class="fl">2. Pilih Produk / Bahan Baku</label><select id="inProd" class="ic" onchange="onProductChange('in')"></select></div><div id="inCustomWrap" style="display:none;margin-top:8px;"><input type="text" id="inCustomProd" class="ic" placeholder="Ketik nama produk..." /></div><div id="inProdStandardHint" class="history-meta" style="margin-top:7px;color:#1E40AF;"></div></div><div class="ig"><div class="pc p-gold"><label class="fl" style="color:#B45309;">💧 Kadar Air Awal (%)</label><input type="number" step="0.1" min="4" max="95" id="inMoisture" class="ic" placeholder="16.5" required /></div><div class="pc p-orange"><label class="fl" style="color:#C2410C;">🌡️ Suhu (°C)</label><input type="number" step="0.1" min="5" max="55" id="inTemp" class="ic" placeholder="29" required /></div><div class="pc p-cyan"><label class="fl" style="color:#0369A1;">☁️ Kelembaban (RH %)</label><input type="number" step="0.1" min="20" max="100" id="inRH" class="ic" placeholder="75" required /></div><div class="pc p-green"><label class="fl" style="color:#15803D;">📅 Lama Simpan (Hari)</label><input type="number" step="1" min="1" max="730" id="inDays" class="ic" value="30" required /></div></div><button type="submit" class="btn btn-primary" style="margin-top:14px;">⚡ Jalankan Prediksi Mutu →</button></form></div>
+    </section>
+
+    <section id="sub-predict-result" class="screen">
+      <div class="subpage-header"><div class="subpage-left"><button type="button" class="sub-back-btn" onclick="goBackFromSubScreen()">← Kembali</button><div><div class="subpage-title">Hasil Prediksi Mutu</div><div class="subpage-sub" id="resCommoditySub">Komoditas Pertanian</div></div></div><span id="resTimeBadge" class="badge badge-blue">Baru saja</span></div>
+      <div id="thresholdAlertBanner" style="display:none;"></div>
+      <div id="predictionResultCard" class="card card-accent-blue"><div id="gradeBanner" class="grade-banner gb-good"><div><div style="font-size:.73rem;opacity:.9;font-weight:700;" id="bannerProdLabel">STATUS MUTU</div><div id="bannerGradeText" style="font-size:1.15rem;font-weight:900;">Mutu I</div></div><span style="font-size:1.6rem;">🌾</span></div><div class="result-grid"><button type="button" class="var-btn selected" id="varBtn-moisture" onclick="selectVarExplain('moisture')"><div class="var-name">💧 Kadar Air Akhir</div><div class="var-value" id="resFinalMoisture">-</div><div class="mini-bar-bg"><div id="bar-moisture" class="mini-bar-fill" style="width:0%;background:#2563EB;"></div></div><div class="var-tap">Penjelasan →</div></button><button type="button" class="var-btn" id="varBtn-damaged" onclick="selectVarExplain('damaged')"><div class="var-name">⚠️ Kerusakan / Cacat</div><div class="var-value" id="resDamaged">-</div><div class="mini-bar-bg"><div id="bar-damaged" class="mini-bar-fill" style="width:0%;background:#D97706;"></div></div><div class="var-tap">Penjelasan →</div></button><button type="button" class="var-btn" id="varBtn-mold" onclick="selectVarExplain('mold')"><div class="var-name">🍄 Jamur / Kapang</div><div class="var-value" id="resMold">-</div><div class="mini-bar-bg"><div id="bar-mold" class="mini-bar-fill" style="width:0%;background:#DC2626;"></div></div><div class="var-tap">Penjelasan →</div></button><button type="button" class="var-btn" id="varBtn-grade" onclick="selectVarExplain('grade')"><div class="var-name">🏆 Mutu Kualitas</div><div class="var-value" id="resGrade" style="font-size:1.02rem;">-</div><div class="mini-bar-bg"><div id="bar-grade" class="mini-bar-fill" style="width:100%;background:#16A34A;"></div></div><div class="var-tap">Penjelasan →</div></button></div><div id="varExplainBox" class="explain-box"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;"><button type="button" class="btn btn-gold btn-sm" style="width:100%;padding:11px;" onclick="openSubScreen('sub-predict-econ','predict')">💰 Cek Harga Jual</button><button type="button" class="btn btn-green btn-sm" style="width:100%;padding:11px;" onclick="saveActiveToWarehouseStock()">📦 Simpan ke Stok</button></div><button type="button" class="btn btn-ai-glow" style="margin-top:9px;" onclick="openSubScreen('sub-predict-ai','predict')">✨ Lanjut: Proyeksi, Pengeringan &amp; Analisis AI →</button></div>
+    </section>
+
+    <section id="sub-predict-ai" class="screen">
+      <div class="subpage-header"><div class="subpage-left"><button type="button" class="sub-back-btn" onclick="goBackFromSubScreen()">← Kembali</button><div><div class="subpage-title">Analisis AI &amp; Proyeksi</div><div class="subpage-sub">Umur Simpan, Susut Bobot &amp; Saran</div></div></div><span id="aiModeTag" class="badge badge-warn">Online</span></div>
+      <div id="generativeCard" class="card ai-box"><p class="muted" style="margin-bottom:12px;"><strong>Analisis AI</strong> menghitung Proyeksi Umur Simpan (15–180 Hari), Pengeringan &amp; Susut Bobot, Risiko Jamur/Hama, dan Saran Tindakan.</p><div class="ig" style="margin-bottom:10px;"><div><label class="fl">⚖️ Bobot Panen (Kg)</label><input type="number" step="1" min="1" id="aiBatchWeight" class="ic" value="1000" /></div><div><label class="fl">☀️ Metode Kering</label><select id="aiDryMethod" class="ic"><option value="Jemur Matahari">Jemur Matahari</option><option value="Mesin Dryer">Mesin Dryer</option><option value="Langsung Simpan">Langsung Simpan</option></select></div></div><div id="aiNoticeBox"></div><button id="btnRunAI" type="button" class="btn btn-ai-glow" onclick="runGenerativeAnalysis()">✨ Jalankan Analisis AI</button><div id="aiResultContainer" style="margin-top:12px;"></div></div>
+    </section>
+
+    <section id="sub-predict-econ" class="screen">
+      <div class="subpage-header"><div class="subpage-left"><button type="button" class="sub-back-btn" onclick="goBackFromSubScreen()">← Kembali</button><div><div class="subpage-title">Simulasi Harga Jual</div><div class="subpage-sub">Jual langsung vs keringkan ke Mutu I</div></div></div><span class="badge badge-warn">Ekonomi</span></div>
+      <div class="card card-accent-orange"><div class="ig"><div class="fg"><label class="fl">Bobot Awal (Kg)</label><input type="number" id="ecWeight" class="ic" value="1000" /></div><div class="fg"><label class="fl">Harga Mutu I (Rp/Kg)</label><input type="number" id="ecPrice" class="ic" value="5500" /></div><div class="fg"><label class="fl">Potongan Mutu (%)</label><input type="number" step="0.5" id="ecDiscount" class="ic" value="12" /></div><div class="fg"><label class="fl">Biaya Kering (Rp/Kg)</label><input type="number" id="ecDryCost" class="ic" value="250" /></div></div><button type="button" class="btn btn-gold" onclick="runEconomicSim()">💰 Hitung Perbandingan Keuntungan</button><div id="ecResultBox" style="margin-top:12px;"></div></div>
+    </section>
+
+    <section id="sub-predict-wh" class="screen">
+      <div class="subpage-header"><div class="subpage-left"><button type="button" class="sub-back-btn" onclick="goBackFromSubScreen()">← Kembali</button><div><div class="subpage-title">Evaluasi Kondisi Penyimpanan</div><div class="subpage-sub">Evaluasi pencegahan jamur &amp; hama gudang</div></div></div><span id="whScoreBadgeSub" class="badge badge-blue">Cek</span></div>
+      <div class="card card-accent-green"><p class="muted" style="margin-bottom:10px;">Centang kondisi ruang penyimpanan Anda:</p><div id="whChecklistContainer"></div><div id="whScoreResult" class="explain-box" style="margin-top:10px;"><strong>Skor Kondisi Penyimpanan: 0%</strong>Centang daftar di atas.</div></div>
+    </section>
+
+    <section id="sub-predict-stock" class="screen">
+      <div class="subpage-header"><div class="subpage-left"><button type="button" class="sub-back-btn" onclick="goBackFromSubScreen()">← Kembali</button><div><div class="subpage-title">Monitor &amp; Catatan Stok Gudang</div><div class="subpage-sub">Manajemen lot panen &amp; umur simpan</div></div></div><span class="badge badge-warn" id="predictStockBadgeSub">0 Lot</span></div>
+      <div class="card card-accent-orange">
+        <form onsubmit="addWarehouseLot(event)" style="margin-bottom:12px;">
+          <div class="ig"><div class="fg"><label class="fl">Nama Lot</label><input type="text" id="lotName" class="ic" placeholder="Gudang A" required /></div><div class="fg"><label class="fl">Komoditas</label><input type="text" id="lotProd" class="ic" placeholder="Kopi / Jagung" required /></div><div class="fg"><label class="fl">Bobot (Kg)</label><input type="number" id="lotWeight" class="ic" value="1000" required /></div><div class="fg"><label class="fl">Batas Aman (Hari)</label><input type="number" id="lotMaxDays" class="ic" value="60" required /></div></div>
+          <div class="fg"><label class="fl">📅 Tanggal Masuk Stok</label><input type="date" id="lotEntryDate" class="ic" required /></div>
+          <button type="submit" class="btn btn-gold">+ Tambah ke Monitor Stok</button>
+        </form>
+        <div class="divider"></div><div id="stockLotList"></div>
+      </div>
+    </section>
+
+    <section id="screen-history" class="screen">
+      <div class="subpage-header"><div class="subpage-left"><button type="button" class="sub-back-btn" onclick="navTo('home')">← Beranda</button><div><div class="subpage-title">Riwayat, Ringkasan &amp; Notifikasi</div><div class="subpage-sub">Arsip inspeksi &amp; peringatan gudang</div></div></div></div>
+      <div class="card card-accent-gold"><div class="section-title"><span class="title-icon"><span class="icon-pill pill-gold">📊</span>Ringkasan Prediksi Mutu</span></div><div class="stats-grid"><div class="stat-box stat-blue"><div class="stat-label">Total Inspeksi</div><div class="stat-val" id="statTotalPred">0</div></div><div class="stat-box stat-gold"><div class="stat-label">Rata-rata KA</div><div class="stat-val" id="statAvgMoisture">-</div></div><div class="stat-box stat-green"><div class="stat-label">Mutu Prima/Baik</div><div class="stat-val" id="statGoodGrade">0%</div></div><div class="stat-box stat-purple"><div class="stat-label">Analisis AI</div><div class="stat-val" id="statTotalAI">0</div></div></div></div>
+      <div class="card card-accent-orange"><div class="section-title"><span class="title-icon"><span class="icon-pill pill-orange">🚨</span>Pusat Peringatan Gudang</span><button type="button" class="btn btn-outline btn-sm" onclick="clearWarehouseNotifs()">Bersihkan</button></div><div id="warehouseNotifList"></div></div>
+      <div class="card card-accent-blue"><div class="section-title"><span class="title-icon"><span class="icon-pill pill-blue">🕒</span>Catatan Riwayat Inspeksi</span><span class="badge badge-blue" id="histCountBadge">0</span></div><div class="fg"><select id="histCatFilter" class="ic" onchange="renderHistoryList()"></select></div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;"><p class="muted">Ketuk item untuk detail, WA &amp; PDF.</p><div style="display:flex;gap:6px;"><button type="button" id="btnAddManualHistory" class="btn btn-primary btn-sm" style="display:none;" onclick="openEditHistoryModal(null)">+ Tambah</button><button type="button" class="btn btn-danger btn-sm" onclick="clearUserHistory()">Hapus</button></div></div><div id="historyList"></div></div>
+      <div id="customSlot-history"></div>
+    </section>
+
+    <section id="screen-guide" class="screen">
+      <div class="subpage-header"><div class="subpage-left"><button type="button" class="sub-back-btn" onclick="navTo('home')">← Beranda</button><div><div class="subpage-title">Panduan &amp; Konsultasi AI</div><div class="subpage-sub">Standar mutu SNI &amp; tanya jawab pakar</div></div></div></div>
+      <div id="guideMenuSlot"></div><div id="customSlot-guide"></div>
+    </section>
+    <section id="sub-guide-sni" class="screen"><div class="subpage-header"><div class="subpage-left"><button type="button" class="sub-back-btn" onclick="goBackFromSubScreen()">← Kembali</button><div><div class="subpage-title">Katalog SNI Multi-Komoditas</div><div class="subpage-sub">Standar mutu &amp; kondisi simpan</div></div></div></div><div class="card card-accent-green"><div class="fg"><select id="sniCatFilter" class="ic" onchange="renderSniCatalog()"></select></div><div id="sniCatalogList"></div></div></section>
+    <section id="sub-guide-chat" class="screen"><div class="subpage-header"><div class="subpage-left"><button type="button" class="sub-back-btn" onclick="goBackFromSubScreen()">← Kembali</button><div><div class="subpage-title">Konsultasi Pakar (Analisis AI)</div><div class="subpage-sub">Tanya jawab agroindustri</div></div></div><span class="badge badge-ai">Online</span></div><div class="card card-accent-purple"><div id="expertChatBox" class="chat-box"><div class="chat-msg chat-ai">Halo! Saya asisten pakar agroindustri MutuAgri Ai. Tanyakan apa saja tentang pascapanen, pengeringan, atau mutu pertanian.</div></div><form onsubmit="sendExpertChat(event)" style="display:flex;gap:8px;"><input type="text" id="expertChatInput" class="ic" placeholder="Tulis pertanyaan..." required /><button type="submit" id="btnSendChat" class="btn btn-ai-glow btn-sm" style="padding:0 16px;">Kirim</button></form></div></section>
+    <section id="sub-guide-steps" class="screen"><div class="subpage-header"><div class="subpage-left"><button type="button" class="sub-back-btn" onclick="goBackFromSubScreen()">← Kembali</button><div><div class="subpage-title">Panduan Penggunaan</div><div class="subpage-sub">Langkah pengoperasian aplikasi</div></div></div></div><div class="card card-accent-blue"><div id="guideStepsContainer"></div></div></section>
+
+    <section id="screen-settings" class="screen">
+      <div class="subpage-header"><div class="subpage-left"><button type="button" class="sub-back-btn" onclick="navTo('home')">← Beranda</button><div><div class="subpage-title">Setelan Aplikasi</div><div class="subpage-sub">Konfigurasi akun, AI &amp; tampilan</div></div></div></div>
+      <div id="settingsMenuSlot"></div><div id="customSlot-settings"></div>
+    </section>
+    <section id="sub-set-account" class="screen">
+      <div class="subpage-header"><div class="subpage-left"><button type="button" class="sub-back-btn" onclick="goBackFromSubScreen()">← Kembali</button><div><div class="subpage-title">Profil, Foto &amp; Akun</div><div class="subpage-sub">Perbarui identitas akun</div></div></div></div>
+      <div class="card card-accent-blue">
+        <div class="media-row" style="margin-bottom:14px;"><img id="profUserPhotoPreview" class="media-thumb" style="width:64px;height:64px;border-radius:16px;" src="" alt="Foto" /><div style="flex:1;min-width:0;"><div class="fl" style="margin-bottom:4px;">📷 Foto Profil Pengguna</div><label class="btn btn-primary btn-sm" style="cursor:pointer;">Pilih Foto<input type="file" accept="image/*" style="display:none;" onchange="startCropUpload(event,'userPhotoData',240,240)" /></label></div><button type="button" class="btn btn-danger btn-sm" onclick="clearUserProfilePhoto()">Hapus</button></div>
+        <form onsubmit="handleUpdateProfile(event)"><div class="fg"><label class="fl">Nama Lengkap</label><input type="text" id="profName" class="ic" required /></div><div class="fg"><label class="fl">Email Akun</label><input type="email" id="profEmail" class="ic" required /></div><div class="fg"><label class="fl">Instansi / Gudang</label><input type="text" id="profOrg" class="ic" /></div><div class="fg"><label class="fl">Password Baru <span class="fh">(opsional)</span></label><input type="password" id="profNewPass" class="ic" minlength="6" placeholder="Min. 6 karakter" /></div><button type="submit" class="btn btn-primary">Simpan Perubahan Akun</button></form>
+      </div>
+    </section>
+    <section id="sub-set-gemini" class="screen">
+      <div class="subpage-header"><div class="subpage-left"><button type="button" class="sub-back-btn" onclick="goBackFromSubScreen()">← Kembali</button><div><div class="subpage-title">Pengaturan API Analisis AI</div><div class="subpage-sub">Konfigurasi Gemini API Key</div></div></div><span id="apiKeyStatusBadgeSub" class="badge badge-warn">Belum Diisi</span></div>
+      <div class="card card-accent-gold"><p class="muted" style="margin-bottom:10px;">API Key disimpan lokal di perangkat Anda.</p><div class="fg"><label class="fl">API Key Gemini</label><input type="password" id="geminiKeyInput" class="ic" placeholder="AIzaSy..." /></div><div class="fg"><label class="fl">Pilihan Model</label><select id="geminiModelSelect" class="ic"><option value="gemini-3.8-flash">1. Gemini 3.8 Flash (Rekomendasi Cepat &amp; Akurat)</option><option value="gemini-3.5-flash-lite">2. Gemini 3.5 Flash-Lite (Hemat Kuota)</option><option value="gemini-3.6-flash">3. Gemini 3.6 Flash</option><option value="gemini-3.5-flash">4. Gemini 3.5 Flash</option><option value="gemini-4-hydrogen">5. Gemini 4 Hydrogen</option><option value="gemini-4-neon">6. Gemini 4 Neon</option><option value="gemini-4-argon">7. Gemini 4 Argon</option></select></div><div style="display:flex;gap:8px;"><button type="button" class="btn btn-gold" onclick="saveGeminiSettings()">Simpan API Key</button><button type="button" class="btn btn-outline" onclick="toggleShowApiKey()">Lihat/Tutup</button></div></div>
+    </section>
+    <section id="sub-set-bg" class="screen">
+      <div class="subpage-header"><div class="subpage-left"><button type="button" class="sub-back-btn" onclick="goBackFromSubScreen()">← Kembali</button><div><div class="subpage-title">Personalisasi Tampilan</div><div class="subpage-sub">Ganti wallpaper aplikasi</div></div></div></div>
+      <div class="card card-accent-green"><div class="fg"><label class="fl">Pilih Wallpaper dari Galeri</label><input type="file" id="userBgInput" accept="image/*" class="ic" onchange="uploadUserBackground(event)" /></div><div class="fg"><label class="fl">Kecerahan Lapisan: <span id="userBgOpVal">86%</span></label><input type="range" id="userBgOpacity" min="0.25" max="0.96" step="0.02" class="ic" style="padding:6px;" oninput="updateUserBgOpacity(this.value)" /></div><button type="button" class="btn btn-outline btn-sm" onclick="resetUserBackground()">Reset Tampilan</button></div>
+    </section>
+    <section id="sub-set-feedback" class="screen">
+      <div class="subpage-header"><div class="subpage-left"><button type="button" class="sub-back-btn" onclick="goBackFromSubScreen()">← Kembali</button><div><div class="subpage-title">Rate &amp; Saran Masukan</div><div class="subpage-sub">Kirim feedback ke pengembang</div></div></div></div>
+      <div class="card card-accent-purple"><form onsubmit="submitFeedback(event)"><div style="text-align:center;"><div class="fl" style="justify-content:center;">Beri Penilaian</div><div class="star-row" id="starRow"><button type="button" class="star-btn" onclick="setRating(1)">★</button><button type="button" class="star-btn" onclick="setRating(2)">★</button><button type="button" class="star-btn" onclick="setRating(3)">★</button><button type="button" class="star-btn" onclick="setRating(4)">★</button><button type="button" class="star-btn" onclick="setRating(5)">★</button></div><div id="ratingLabelText" class="muted" style="font-weight:700;margin-bottom:10px;">Pilih bintang (1 - 5)</div></div><div class="fg"><label class="fl">Kategori</label><select id="fbCategory" class="ic"><option value="Saran Fitur">Saran Fitur</option><option value="Tampilan">Tampilan</option><option value="Akurasi Prediksi">Akurasi &amp; AI</option><option value="Kendala">Kendala / Error</option></select></div><div class="fg"><label class="fl">Pesan Saran</label><textarea id="fbMessage" rows="3" class="ic" placeholder="Tulis masukan Anda..." required></textarea></div><button type="submit" class="btn btn-primary">📩 Kirim Saran</button></form></div>
+    </section>
+
+    <section id="screen-about" class="screen">
+      <div class="subpage-header"><div class="subpage-left"><button type="button" class="sub-back-btn" onclick="navTo('home')">← Beranda</button><div><div class="subpage-title">Tentang Aplikasi</div><div class="subpage-sub">Profil &amp; Lisensi</div></div></div><span class="badge badge-ai">Official</span></div>
+      <div class="card card-accent-purple"><div class="section-title"><span class="title-icon"><span class="icon-pill pill-purple">👨‍💻</span>Profil Pengembang</span></div><div id="aboutDeveloperContent" onclick="handleSecretTap()"></div></div>
+      <div class="card card-accent-blue"><div class="section-title"><span class="title-icon"><span class="icon-pill pill-blue">⚙️</span>Fitur dan Fungsi</span></div><div id="aboutFeaturesList"></div></div>
+      <div class="card card-accent-cyan"><div class="section-title"><span class="title-icon"><span class="icon-pill pill-cyan">🔬</span>Teknologi</span></div><div id="aboutTechList"></div></div>
+      <div class="card card-accent-gold"><div class="section-title"><span class="title-icon"><span class="icon-pill pill-gold">📜</span>Hak Cipta &amp; Lisensi</span></div><div id="aboutLicenseBox"></div></div>
+    </section>
+
+    <section id="screen-custom-view" class="screen">
+      <div class="subpage-header"><div class="subpage-left"><button type="button" class="sub-back-btn" onclick="goBackFromSubScreen()">← Kembali</button><div><div class="subpage-title" id="customViewTitle">Fitur</div><div class="subpage-sub" id="customViewSub">-</div></div></div></div>
+      <div class="card card-accent-purple" id="customViewBody"></div>
+    </section>
+  </main>
+</div>
+
+<div id="historyModal" class="modal-backdrop" onclick="closeHistoryModal()"><div class="modal-sheet" onclick="event.stopPropagation()"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><h3 style="color:var(--navy-deep);font-size:1.08rem;">Detail Laporan Mutu</h3><button type="button" class="btn btn-outline btn-sm" onclick="closeHistoryModal()">Tutup</button></div><div id="historyModalBody"></div></div></div>
+
+<div id="mandatoryUpdateModal" class="modal-backdrop modal-center" style="z-index:9200;">
+  <div class="modal-sheet" onclick="event.stopPropagation()" style="border-top:5px solid #1764FF;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;"><span style="font-size:1.9rem;">🚀</span><div><h3 style="color:var(--navy-deep);font-size:1.08rem;">Pembaruan Wajib Tersedia!</h3><div id="updModalVer" class="history-meta" style="color:var(--blue-electric);font-weight:700;">Versi baru</div></div></div>
+    <div id="updModalNotes" class="announce-card" style="margin-bottom:12px;">Pembaruan sistem penting.</div>
+    <p style="font-size:.82rem;color:var(--text-dark);margin-bottom:14px;line-height:1.5;">Pengembang telah menerbitkan pembaruan konfigurasi data mutu. <strong>Pembaruan ini wajib dilakukan</strong> agar aplikasi sinkron.</p>
+    <button type="button" class="btn btn-primary" onclick="applyPendingMandatoryUpdate()">🔄 Perbarui Aplikasi Sekarang</button>
+  </div>
+</div>
+
+<div id="pinModal" class="modal-backdrop modal-center" onclick="closePinModal()"><div class="modal-sheet" onclick="event.stopPropagation()"><h3 style="color:var(--navy-deep);font-size:1.08rem;margin-bottom:6px;">👑 Akses Khusus Pengembang</h3><p class="muted" style="margin-bottom:12px;">Hanya pemilik aplikasi yang dapat membuka Studio Editor. <em>(PIN awal: <strong>2024</strong>)</em></p><form onsubmit="verifyCreatorPin(event)"><div class="fg"><input type="password" id="creatorPinInput" class="ic" placeholder="PIN Pengembang" required /></div><div style="display:flex;gap:8px;"><button type="submit" class="btn btn-creator">Buka Studio</button><button type="button" class="btn btn-outline" onclick="closePinModal()">Batal</button></div></form></div></div>
+<div id="cropModal" class="modal-backdrop modal-center" style="z-index:150;" onclick="closeCropModal()"><div class="modal-sheet" onclick="event.stopPropagation()"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h3 style="color:#6D28D9;font-size:1.02rem;">✂️ Crop Gambar</h3><button type="button" class="btn btn-outline btn-sm" onclick="closeCropModal()">Batal</button></div><div class="crop-stage-wrap"><canvas id="cropCanvas" width="260" height="260"></canvas></div><div class="fg"><label class="fl">Zoom: <span id="cropZoomVal" style="color:var(--blue-electric);">1.0x</span></label><input type="range" id="cropZoomSlider" min="1" max="3.5" step="0.05" value="1" class="ic" style="padding:6px;" oninput="onCropZoomChange(this.value)" /></div><div style="display:flex;gap:8px;margin-bottom:10px;"><button type="button" class="btn btn-outline btn-sm" style="flex:1;" onclick="rotateCrop90()">↻ Putar 90°</button><button type="button" class="btn btn-outline btn-sm" style="flex:1;" onclick="resetCropTransform()">↺ Reset</button></div><button type="button" class="btn btn-creator" onclick="applyCropAndSave()">✅ Simpan Gambar</button></div></div>
+
+<div id="creatorStudioModal" class="modal-backdrop" onclick="closeCreatorStudio()">
+  <div class="modal-sheet" onclick="event.stopPropagation()">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h3 style="color:#6D28D9;font-size:1.05rem;">🛠️ Studio Hak Pengembang</h3><button type="button" class="btn btn-outline btn-sm" onclick="closeCreatorStudio()">Tutup</button></div>
+    <div class="tabs tabs-8"><button type="button" class="tab-btn active" id="stTab-cloud" onclick="switchStudioTab('cloud')">☁️ Cloud</button><button type="button" class="tab-btn" id="stTab-theme" onclick="switchStudioTab('theme')">🎨 Tampilan</button><button type="button" class="tab-btn" id="stTab-media" onclick="switchStudioTab('media')">🖼️ Media</button><button type="button" class="tab-btn" id="stTab-comm" onclick="switchStudioTab('comm')">🌾 Komoditas</button><button type="button" class="tab-btn" id="stTab-addfeat" onclick="switchStudioTab('addfeat')">➕ Tambah</button><button type="button" class="tab-btn" id="stTab-code" onclick="switchStudioTab('code')">💻 Kode</button><button type="button" class="tab-btn" id="stTab-system" onclick="switchStudioTab('system')">🎓 Sistem</button></div>
+    <div id="stPane-cloud"><div class="fg"><label class="fl">URL Firebase RTDB</label><input type="url" id="edCloudUrl" class="ic" /></div><div class="fg"><label class="fl">URL Sensor IoT</label><input type="url" id="edCloudSensorUrl" class="ic" /></div><div class="fg"><label class="fl">Catatan Update</label><textarea id="edAnnouncement" rows="2" class="ic"></textarea></div><div class="fg"><label style="font-size:.82rem;font-weight:800;display:flex;align-items:center;gap:7px;"><input type="checkbox" id="edForceUpdate" checked /> Wajibkan pengguna lama update dulu</label></div><button type="button" class="btn btn-creator" style="margin-bottom:8px;" onclick="saveAndPublishCloud()">☁️ Simpan &amp; Terbitkan</button><button type="button" class="btn btn-outline" onclick="syncFromCloud(true)">🔄 Tarik dari Cloud</button></div>
+    <div id="stPane-theme" style="display:none;"><div class="fg"><label class="fl">Nama Aplikasi</label><div class="ig"><input type="text" id="edAppMain" class="ic" /><input type="text" id="edAppAccent" class="ic" /></div></div><div class="fg"><label class="fl">Subjudul &amp; Versi</label><div class="ig"><input type="text" id="edAppSub" class="ic" /><input type="text" id="edAppVer" class="ic" /></div></div><div class="fg"><label class="fl">Teks Sambutan</label><textarea id="edHeroDesc" rows="2" class="ic"></textarea></div><div class="fg"><label class="fl">Warna Tema</label><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;"><div><span class="fh">Utama</span><input type="color" id="edColPrimary" class="ic" style="height:36px;padding:3px;" /></div><div><span class="fh">Sekunder</span><input type="color" id="edColSecond" class="ic" style="height:36px;padding:3px;" /></div><div><span class="fh">Aksen</span><input type="color" id="edColAccent" class="ic" style="height:36px;padding:3px;" /></div></div></div><button type="button" class="btn btn-primary" onclick="saveStudioThemeAndFonts()">💾 Simpan Tampilan</button></div>
+    <div id="stPane-media" style="display:none;"><div id="studioMediaRows"></div><div class="fg"><label class="fl">Kecerahan BG: <span id="edBgOpVal">86%</span></label><input type="range" id="edBgOpacity" min="0.25" max="0.96" step="0.02" class="ic" style="padding:6px;" oninput="$('edBgOpVal').textContent=Math.round(this.value*100)+'%'" /></div><button type="button" class="btn btn-creator" onclick="saveStudioMedia(true)">💾 Simpan Media</button></div>
+    <div id="stPane-comm" style="display:none;"><div class="card" style="padding:10px;background:#F8FAFC;"><div class="fg"><label class="fl">Kategori</label><input type="text" id="edCommCat" class="ic" placeholder="Biji-bijian" /></div><div class="fg"><label class="fl">Nama Produk</label><input type="text" id="edCommName" class="ic" placeholder="cth: Kopi Kering" /></div><div class="ig"><div class="fg"><label class="fl">KA Maks</label><input type="number" step="0.1" id="edCommMaxKA" class="ic" value="12" /></div><div class="fg"><label class="fl">KA Min</label><input type="number" step="0.1" id="edCommMinKA" class="ic" value="0" /></div><div class="fg"><label class="fl">Suhu Min</label><input type="number" step="0.5" id="edCommTMin" class="ic" value="22" /></div><div class="fg"><label class="fl">Suhu Maks</label><input type="number" step="0.5" id="edCommTMax" class="ic" value="28" /></div><div class="fg"><label class="fl">RH Maks</label><input type="number" step="1" id="edCommRHMax" class="ic" value="65" /></div><div class="fg"><label class="fl">Rusak Maks</label><input type="number" step="0.1" id="edCommMaxDam" class="ic" value="2" /></div></div><div class="fg"><label class="fl">Hama/Jamur</label><input type="text" id="edCommPests" class="ic" value="Jamur kapang" /></div><button type="button" class="btn btn-green btn-sm" style="width:100%;" onclick="addOrUpdateCommodity()">+ Simpan Komoditas</button></div><div id="edCommList"></div></div>
+    <div id="stPane-addfeat" style="display:none;"><div class="card" style="padding:10px;background:#F8FAFC;"><input type="hidden" id="cfEditId" /><div class="ig"><div class="fg"><label class="fl">Tujuan</label><select id="cfTarget" class="ic"><option value="home">Home</option><option value="predict">Prediksi</option><option value="history">Riwayat</option><option value="guide">Panduan</option><option value="settings">Setelan</option><option value="profile">Profil</option></select></div><div class="fg"><label class="fl">Ikon</label><input type="text" id="cfIcon" class="ic" value="🧪" /></div></div><div class="fg"><label class="fl">Judul</label><input type="text" id="cfTitle" class="ic" placeholder="Fitur Baru" /></div><div class="fg"><label class="fl">Subjudul</label><input type="text" id="cfSub" class="ic" /></div><div class="fg"><label class="fl">HTML</label><textarea id="cfHtml" rows="3" class="ic code-area"></textarea></div><button type="button" class="btn btn-creator" onclick="saveCustomFeature()">➕ Pasang Fitur</button></div><div id="edCustomFeatList"></div></div>
+    <div id="stPane-code" style="display:none;"><div class="fg"><label class="fl">CSS Kustom</label><textarea id="edCustomCss" rows="3" class="ic code-area"></textarea></div><div class="fg"><label class="fl">JS Kustom</label><textarea id="edCustomJs" rows="3" class="ic code-area"></textarea></div><button type="button" class="btn btn-creator" style="margin-bottom:8px;" onclick="saveStudioProgramCode(true)">⚡ Terapkan Kode</button><button type="button" class="btn btn-primary btn-sm" onclick="downloadAppHtml()">⬇️ Unduh HTML</button></div>
+    <div id="stPane-system" style="display:none;"><div class="media-row"><img id="prev-creatorPhotoData" class="media-thumb" style="border-radius:14px;" src="" alt="Foto" /><div style="flex:1;"><div class="fl" style="margin-bottom:3px;">Foto Pengembang</div><input type="file" accept="image/*" style="font-size:.75rem;width:100%;" onchange="startCropUpload(event,'creatorPhotoData',260,300)" /></div><button type="button" class="btn btn-danger btn-sm" onclick="clearCreatorPhoto()">Hapus</button></div><div class="fg"><label class="fl">Nama</label><input type="text" id="edCrName" class="ic" /></div><div class="fg"><label class="fl">Keterangan</label><textarea id="edCrRole" rows="2" class="ic"></textarea></div><button type="button" class="btn btn-creator" style="margin-bottom:8px;" onclick="saveStudioCreator(true)">💾 Simpan Biodata</button><div class="divider"></div><div class="fg"><label class="fl">🔒 Email Kunci Pengembang</label><input type="email" id="edDevEmailLock" class="ic" /></div><div class="fg"><label class="fl">🔑 PIN Baru</label><input type="text" id="edNewPin" class="ic" placeholder="Min. 4 karakter" /></div><button type="button" class="btn btn-gold" onclick="saveDevSecurity()">🔐 Simpan Keamanan</button><div class="divider"></div><div id="edFeedbackList"></div></div>
+  </div>
+</div>
+
+<div id="editHistoryModal" class="modal-backdrop" onclick="closeEditHistoryModal()"><div class="modal-sheet" onclick="event.stopPropagation()"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><h3 style="color:#6D28D9;font-size:1.05rem;">✏️ Edit Riwayat</h3><button type="button" class="btn btn-outline btn-sm" onclick="closeEditHistoryModal()">Tutup</button></div><form onsubmit="saveEditedHistory(event)"><input type="hidden" id="ehId" /><div class="fg"><label class="fl">Produk Komoditas</label><input type="text" id="ehProdName" class="ic" required /></div><div class="ig"><div class="fg"><label class="fl">KA Awal</label><input type="number" step="0.1" id="ehM0" class="ic" required /></div><div class="fg"><label class="fl">Suhu</label><input type="number" step="0.1" id="ehTemp" class="ic" required /></div><div class="fg"><label class="fl">RH</label><input type="number" step="0.1" id="ehRH" class="ic" required /></div><div class="fg"><label class="fl">Hari</label><input type="number" step="1" id="ehDays" class="ic" required /></div><div class="fg"><label class="fl">KA Akhir</label><input type="number" step="0.01" id="ehMf" class="ic" required /></div><div class="fg"><label class="fl">Rusak</label><input type="number" step="0.01" id="ehDam" class="ic" required /></div><div class="fg"><label class="fl">Jamur</label><input type="number" step="0.01" id="ehMold" class="ic" required /></div><div class="fg"><label class="fl">Mutu</label><select id="ehGrade" class="ic"><option value="1">Mutu I</option><option value="2">Mutu II</option><option value="3">Mutu III</option><option value="4">Mutu IV</option></select></div></div><div class="fg"><label class="fl">Ringkasan AI</label><textarea id="ehAiSummary" rows="2" class="ic"></textarea></div><button type="submit" class="btn btn-creator">💾 Simpan</button></form></div></div>
+
+<script>
+  const CREATOR_CLOUD_URL="https://mutuagri-ai-default-rtdb.asia-southeast1.firebasedatabase.app";
+  const DEFAULT_COMMODITIES_DB={
+    "Biji-bijian / Serealia":[{id:"jagung",name:"Jagung Pipil",maxKA:14,minKA:0,maxDam:2,maxMold:1,tempMin:25,tempMax:30,rhMax:70,tempOpt:"25–30°C",rhOpt:"< 70%",pests:"Kumbang bubuk, jamur Aspergillus"},{id:"gabah",name:"Gabah / Padi",maxKA:14,minKA:0,maxDam:2,maxMold:1,tempMin:25,tempMax:30,rhMax:70,tempOpt:"25–30°C",rhOpt:"< 70%",pests:"Kutu gabah, ngengat"},{id:"beras",name:"Beras Giling",maxKA:14,minKA:0,maxDam:2,maxMold:.5,tempMin:22,tempMax:28,rhMax:65,tempOpt:"22–28°C",rhOpt:"< 65%",pests:"Kutu beras"},{id:"sorgum",name:"Biji Sorgum",maxKA:13,minKA:0,maxDam:2.5,maxMold:1,tempMin:25,tempMax:29,rhMax:68,tempOpt:"25–29°C",rhOpt:"< 68%",pests:"Sitophilus sp."}],
+    "Kacang-kacangan":[{id:"kedelai",name:"Kedelai",maxKA:12.5,minKA:0,maxDam:2,maxMold:1,tempMin:24,tempMax:28,rhMax:65,tempOpt:"24–28°C",rhOpt:"< 65%",pests:"Kumbang kedelai"},{id:"kacang_tanah",name:"Kacang Tanah",maxKA:9,minKA:0,maxDam:2,maxMold:.5,tempMin:20,tempMax:26,rhMax:65,tempOpt:"20–26°C",rhOpt:"< 65%",pests:"Aflatoksin"},{id:"kacang_hijau",name:"Kacang Hijau",maxKA:12,minKA:0,maxDam:2,maxMold:1,tempMin:24,tempMax:28,rhMax:65,tempOpt:"24–28°C",rhOpt:"< 65%",pests:"Kumbang bubuk"}],
+    "Perkebunan & Rempah":[{id:"kopi",name:"Biji Kopi Kering",maxKA:12.5,minKA:0,maxDam:3,maxMold:1,tempMin:20,tempMax:26,rhMax:65,tempOpt:"20–26°C",rhOpt:"< 65%",pests:"Bubuk buah kopi"},{id:"kakao",name:"Biji Kakao Fermentasi",maxKA:7.5,minKA:0,maxDam:2.5,maxMold:1,tempMin:24,tempMax:28,rhMax:65,tempOpt:"24–28°C",rhOpt:"< 65%",pests:"Ngengat kakao"},{id:"kemiri",name:"Kemiri Kupas",maxKA:8,minKA:0,maxDam:3,maxMold:1,tempMin:22,tempMax:28,rhMax:65,tempOpt:"22–28°C",rhOpt:"< 65%",pests:"Tengik minyak"},{id:"lada",name:"Lada Kering",maxKA:12,minKA:0,maxDam:2,maxMold:1,tempMin:24,tempMax:28,rhMax:65,tempOpt:"24–28°C",rhOpt:"< 65%",pests:"Kumbang rempah"}],
+    "Umbi & Hortikultura":[{id:"gaplek",name:"Gaplek Singkong",maxKA:13,minKA:0,maxDam:3,maxMold:1.5,tempMin:25,tempMax:30,rhMax:70,tempOpt:"25–30°C",rhOpt:"< 70%",pests:"Bubuk gaplek"},{id:"bawang_merah",name:"Bawang Merah",maxKA:85,minKA:76,maxDam:5,maxMold:2,tempMin:25,tempMax:30,rhMax:75,tempOpt:"25–30°C",rhOpt:"65–75%",pests:"Busuk umbi"},{id:"kunyit_jahe",name:"Simplisia Kunyit / Jahe",maxKA:10,minKA:0,maxDam:3,maxMold:1,tempMin:22,tempMax:28,rhMax:65,tempOpt:"22–28°C",rhOpt:"< 65%",pests:"Jamur rimpang"}],
+    "Komoditas Kustom":[{id:"kustom",name:"Input Sendiri...",maxKA:14,minKA:0,maxDam:2.5,maxMold:1,tempMin:24,tempMax:28,rhMax:70,tempOpt:"24–28°C",rhOpt:"< 70%",pests:"Pantau suhu & RH"}]
+  };
+
+  const ASSETS={
+    UTS:`data:image/svg+xml;utf8,${encodeURIComponent('<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><polygon points="50,6 88,27 88,73 50,94 12,73 12,27" fill="#0A2E8A" stroke="#FFB300" stroke-width="4"/><path d="M30 32 H70 V44 H45 V54 H65 V66 H30 Z" fill="#FFE047"/><path d="M44 24 H56 V82 H44 Z" fill="#FFFFFF"/></svg>')}`,
+    TIP:`data:image/svg+xml;utf8,${encodeURIComponent('<svg viewBox="0 0 100 115" xmlns="http://www.w3.org/2000/svg"><polygon points="50,2 96,28 96,86 50,113 4,86 4,28" fill="#111827"/><path fill="#FFFFFF" d="M14 34 L45 16 L45 30 L28 40 L28 72 L14 64 Z M28 50 L45 40 L45 54 L28 64 Z M48 14 L52 14 L52 101 L48 101 Z M55 16 L86 34 L86 78 L72 86 L72 38 L55 28 Z M72 50 L86 58 L86 70 L72 62 Z"/></svg>')}`,
+    LOGO:`data:image/svg+xml;utf8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="26" fill="#0A2E8A" stroke="#FFB800" stroke-width="5"/><ellipse cx="60" cy="54" rx="15" ry="27" transform="rotate(15 60 54)" fill="#FFE047"/><path d="M35 88 Q50 52 55 96 Z" fill="#22C55E"/></svg>')}`,
+    USER:`data:image/svg+xml;utf8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="26" fill="#0A2E8A"/><circle cx="60" cy="44" r="20" fill="#FFE047"/><path d="M24 106 C24 76 96 76 96 106 Z" fill="#FFE047"/></svg>')}`,
+    CREATOR:`data:image/svg+xml;utf8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140"><rect width="120" height="140" rx="20" fill="#FFB300"/><circle cx="60" cy="48" r="23" fill="#0A2E8A"/><path d="M20 126 C20 88 100 88 100 126 Z" fill="#0A2E8A"/></svg>')}`,
+    SPLASH_BG:`data:image/svg+xml;utf8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 960"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#022c22"/><stop offset="50%" stop-color="#15803d"/><stop offset="100%" stop-color="#166534"/></linearGradient></defs><rect width="540" height="960" fill="url(#sg)"/><circle cx="120" cy="200" r="160" fill="#22c55e" opacity="0.15"/><circle cx="450" cy="650" r="220" fill="#86efac" opacity="0.12"/><path d="M0 780 Q 270 700 540 760 L 540 960 L 0 960 Z" fill="#eab308" opacity="0.85"/><path d="M0 830 Q 270 760 540 810 L 540 960 L 0 960 Z" fill="#0284c7"/></svg>')}`,
+    APP_BG:`data:image/svg+xml;utf8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 960"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#bae6fd"/><stop offset="40%" stop-color="#e0f2fe"/><stop offset="100%" stop-color="#dcfce7"/></linearGradient></defs><rect width="540" height="960" fill="url(#ag)"/><circle cx="270" cy="180" r="90" fill="#fef08a" opacity="0.7"/><polygon points="0,380 200,240 400,380 540,320 540,960 0,960" fill="#15803d" opacity="0.3"/><polygon points="0,480 270,360 540,490 540,960 0,960" fill="#16a34a" opacity="0.5"/><path d="M0 850 Q 270 780 540 840 L 540 960 L 0 960 Z" fill="#22c55e"/></svg>')}`,
+    HERO_BANNER:`data:image/svg+xml;utf8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#064e3b"/><stop offset="60%" stop-color="#047857"/><stop offset="100%" stop-color="#0284c7"/></linearGradient></defs><rect width="640" height="360" fill="url(#hg)"/><circle cx="560" cy="60" r="120" fill="#fbbf24" opacity="0.3"/><ellipse cx="140" cy="180" rx="35" ry="70" fill="#facc15" transform="rotate(-15 140 180)"/><ellipse cx="260" cy="200" rx="45" ry="40" fill="#eab308"/><circle cx="340" cy="220" r="16" fill="#dc2626"/><circle cx="370" cy="230" r="16" fill="#dc2626"/><path d="M0 290 Q 320 230 640 280 L 640 360 L 0 360 Z" fill="#16a34a"/><path d="M0 320 Q 320 280 640 310 L 640 360 L 0 360 Z" fill="#eab308"/></svg>')}`,
+    CARD_BG:`data:image/svg+xml;utf8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240"><rect width="640" height="240" fill="#f0fdf4"/><circle cx="60" cy="30" r="45" fill="#86efac" opacity="0.4"/><path d="M0 190 Q 320 150 640 180 L 640 240 L 0 240 Z" fill="#22c55e" opacity="0.3"/><path d="M0 215 Q 320 180 640 205 L 640 240 L 0 240 Z" fill="#eab308" opacity="0.4"/></svg>')}`,
+    ERROR_IMG:`data:image/svg+xml;utf8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="30" fill="#fef2f2"/><polygon points="96,24 172,156 20,156" fill="#eab308" stroke="#ca8a04" stroke-width="6"/><rect x="91" y="68" width="10" height="48" rx="5" fill="#1e293b"/><circle cx="96" cy="132" r="6" fill="#1e293b"/></svg>')}`
+  };
+
+  const MEDIA_SLOTS=[
+    {key:"globalLogoData",label:"1. Logo Utama (1:1)",w:192,h:192},
+    {key:"toolbarCampusLogoData",label:"2. Logo UTS (1:1)",w:160,h:160},
+    {key:"toolbarProdiLogoData",label:"3. Logo TIP (1:1)",w:160,h:160},
+    {key:"appBgData",label:"4. Background Aplikasi",w:540,h:960},
+    {key:"splashBgData",label:"5. Background Splash",w:540,h:960},
+    {key:"heroBgData",label:"6. Banner Beranda",w:640,h:360},
+    {key:"cardBgData",label:"7. Background Kartu",w:640,h:240},
+    {key:"creatorBgData",label:"8. BG Profil Pengembang",w:640,h:320},
+    {key:"errorImageData",label:"9. Gambar Cadangan Error",w:192,h:192}
+  ];
+
+  const MENU_4X4=[
+    {id:"m1",title:"Prediksi",icon:"🌾",color:"#DCFCE7",act:"openSubScreen('sub-predict-input','predict')"},
+    {id:"m2",title:"Sensor AI",icon:"📷",color:"#CFFAFE",act:"openSubScreen('sub-predict-sensor','predict')"},
+    {id:"m3",title:"Stok Lot",icon:"📦",color:"#FFEDD5",act:"openSubScreen('sub-predict-stock','predict')"},
+    {id:"m4",title:"Proyeksi AI",icon:"✨",color:"#EDE9FE",act:"openSubScreen('sub-predict-ai','predict')"},
+    {id:"m5",title:"Harga Jual",icon:"💰",color:"#FEF3C7",act:"openSubScreen('sub-predict-econ','predict')"},
+    {id:"m6",title:"Gudang",icon:"🛡️",color:"#DCFCE7",act:"openSubScreen('sub-predict-wh','predict')"},
+    {id:"m7",title:"Riwayat",icon:"🕒",color:"#DBEAFE",act:"navTo('history')"},
+    {id:"m8",title:"Notifikasi",icon:"🚨",color:"#FEE2E2",act:"navTo('history')"},
+    {id:"m9",title:"Statistik",icon:"📊",color:"#FEF3C7",act:"navTo('history')"},
+    {id:"m10",title:"SNI",icon:"📚",color:"#DCFCE7",act:"openSubScreen('sub-guide-sni','guide')"},
+    {id:"m11",title:"Tanya AI",icon:"💬",color:"#EDE9FE",act:"openSubScreen('sub-guide-chat','guide')"},
+    {id:"m12",title:"Panduan",icon:"📖",color:"#DBEAFE",act:"openSubScreen('sub-guide-steps','guide')"},
+    {id:"m13",title:"Profil",icon:"👤",color:"#EFF6FF",act:"navTo('profile')"},
+    {id:"m14",title:"Gemini AI",icon:"🔑",color:"#FEF3C7",act:"openSubScreen('sub-set-gemini','settings')"},
+    {id:"m15",title:"Tampilan",icon:"🎨",color:"#F0FDF4",act:"openSubScreen('sub-set-bg','settings')"},
+    {id:"m16",title:"Saran",icon:"⭐",color:"#FEF9C3",act:"openSubScreen('sub-set-feedback','settings')"}
+  ];
+
+  const KEYS={USERS:"mutuagri_ai_users",SESSION:"mutuagri_ai_session",CONFIG:"mutuagri_ai_creator_config",USER_BG_PREFIX:"mutuagri_ai_user_bg_",FEEDBACK:"mutuagri_ai_feedback",HISTORY_PREFIX:"mutuagri_ai_history_",STOCK_PREFIX:"mutuagri_ai_stock_",NOTIFS_PREFIX:"mutuagri_ai_notifs_",SETTINGS_PREFIX:"mutuagri_ai_settings_"};
+  const $=id=>document.getElementById(id);
+  function simpleHash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return(h>>>0).toString(16);}
+
+  const DEFAULT_CONFIG={
+    pinHash:simpleHash("2024"),devEmailLock:"",cloudDbUrl:CREATOR_CLOUD_URL,iotSensorUrl:"",updatedAt:0,forceUpdate:true,announcement:"",
+    globalLogoData:ASSETS.LOGO,toolbarCampusLogoData:ASSETS.UTS,toolbarProdiLogoData:ASSETS.TIP,
+    appBgData:ASSETS.APP_BG,bgOverlayOpacity:.86,splashBgData:ASSETS.SPLASH_BG,heroBgData:ASSETS.HERO_BANNER,cardBgData:ASSETS.CARD_BG,creatorBgData:"",errorImageData:ASSETS.ERROR_IMG,
+    splashEnabled:true,splashSubtitle:"Smart Agro Quality & AI Guard",fontFamily:"sans",fontSize:16,
+    appNameMain:"MutuAgri",appNameAccent:"Ai",appSubtitle:"Smart Agro Quality & AI Guard",appVersion:"v1.0.0",
+    heroDesc:"Pantau mutu komoditas pertanian melalui sensor kamera, prediksi mutu, Analisis AI, notifikasi batas gudang & manajemen stok bahan baku.",
+    primaryColor:"#0A2E8A",secondaryColor:"#1764FF",accentColor:"#FFB300",cardBgColor:"#FFFFFF",cardTitleColor:"#04133D",creatorBgColor:"#0A2E8A",
+    customFeatures:[],customCss:"",customJs:"",commoditiesDb:null,
+    storageChecks:["Memakai alas palet kayu","Sirkulasi udara lancar","Memakai karung hermetik","Atap & dinding bebas bocor","Rutin dibersihkan dari hama"],
+    aboutLicense:"Aplikasi didistribusikan untuk edukasi, riset akademik, dan pengendalian mutu pascapanen agroindustri.",
+    creator:{photoData:"",name:"Bambang Irawan",role:"Mahasiswa Angkatan 2024 • Teknologi Industri Pertanian (UTS)",education:[{level:"Perguruan Tinggi",school:"Universitas Teknologi Sumbawa (UTS)",detail:"Prodi Teknologi Industri Pertanian",color:"uni"},{level:"SMA / SMK",school:"Islamic Boarding School Al-Kahfi Sumbawa",detail:"Madrasah Aliyah",color:"sma"},{level:"SMP",school:"SMPN 1 Bengkulu",detail:"Sekolah Menengah Pertama",color:"smp"},{level:"SD",school:"SDN 1 Semambung",detail:"Sekolah Dasar",color:"sd"}]},
+    guideSteps:[{title:"Pilih Komoditas",desc:"Buka Prediksi, pilih komoditas lalu masukkan parameter kadar air, suhu dan RH."},{title:"Sensor Visual AI",desc:"Gunakan kamera atau sensor IoT untuk membaca kondisi komoditas secara otomatis."},{title:"Stok & Analisis",desc:"Simpan lot panen dan jalankan Analisis AI untuk umur simpan dan susut bobot."}]
+  };
+
+  let currentUser=null,activePrediction=null,isCreatorUnlocked=false,sensorInterval=null,isSensorRunning=false,bleCharacteristic=null;
+  let liveCamStream=null,capturedCamBase64="",selectedRating=0,secretTapCount=0,secretTapTimer=null,activeParentScreen="home",activeSubScreen=null;
+  let pendingCloudUpdate=null;
+
+  function playAlertBeep(freq=780,dur=0.18){
+    try{
+      const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
+      const ctx=new A(),o=ctx.createOscillator(),g=ctx.createGain();
+      o.frequency.value=freq;g.gain.value=.09;o.connect(g);g.connect(ctx.destination);
+      o.start();o.stop(ctx.currentTime+dur);
+    }catch{}
+  }
+
+  window.addEventListener("popstate",()=>{
+    if(activeSubScreen)goBackFromSubScreen(false);
+    else if(activeParentScreen!=="home"&&currentUser)navTo("home",false);
+  });
+  function pushNavHistoryState(name){try{window.history.pushState({screen:name},"");}catch(e){}}
+
+  function renderGrid4x4(){
+    const el=$("homeGrid4x4");if(!el)return;
+    el.innerHTML=MENU_4X4.map(m=>`
+      <div class="grid-tile" onclick="${m.act}">
+        <div class="grid-tile-icon" style="background:${m.color}">${m.icon}</div>
+        <div class="grid-tile-label">${m.title}</div>
+      </div>
+    `).join("");
+  }
+
+  function renderMenuCards(){
+    renderGrid4x4();
+    const pSlot=$("predictMenuSlotTop");
+    if(pSlot){
+      pSlot.innerHTML=`
+        <div class="card card-accent-cyan" style="cursor:pointer;" onclick="openSubScreen('sub-predict-sensor','predict')"><div style="display:flex;justify-content:space-between;align-items:center;"><div><strong style="color:var(--navy-deep);font-size:.95rem;">📡 Sensor Otomatis &amp; Visual AI Kamera</strong><p class="muted" style="margin-top:2px;">Identifikasi foto kamera, IoT atau BLE</p></div><span class="badge badge-blue" id="sensorBadge">Siap</span></div></div>
+        <div class="card card-accent-gold" style="cursor:pointer;" onclick="openSubScreen('sub-predict-input','predict')"><div style="display:flex;justify-content:space-between;align-items:center;"><div><strong style="color:var(--navy-deep);font-size:.95rem;">🌾 Pilih Komoditas &amp; Prediksi Mutu</strong><p class="muted" style="margin-top:2px;">Kalkulator kadar air &amp; mutu offline</p></div><span class="badge badge-good">Offline</span></div></div>
+        <div class="card card-accent-orange" style="cursor:pointer;" onclick="openSubScreen('sub-predict-stock','predict')"><div style="display:flex;justify-content:space-between;align-items:center;"><div><strong style="color:var(--navy-deep);font-size:.95rem;">📦 Monitor &amp; Catatan Stok Gudang</strong><p class="muted" style="margin-top:2px;">Pantau tanggal masuk &amp; sisa hari aman</p></div><span class="badge badge-warn" id="predictStockBadge">0 Lot</span></div></div>
+      `;
+    }
+    const pBot=$("predictMenuSlotBottom");
+    if(pBot){
+      pBot.innerHTML=`
+        <div class="card card-accent-orange" style="cursor:pointer;" onclick="openSubScreen('sub-predict-econ','predict')"><div style="display:flex;justify-content:space-between;align-items:center;"><div><strong style="color:var(--navy-deep);font-size:.95rem;">💰 Simulasi Harga Jual &amp; Untung-Rugi</strong><p class="muted" style="margin-top:2px;">Bandingkan jual langsung vs keringkan</p></div><span class="badge badge-warn">Ekonomi</span></div></div>
+        <div class="card card-accent-green" style="cursor:pointer;" onclick="openSubScreen('sub-predict-wh','predict')"><div style="display:flex;justify-content:space-between;align-items:center;"><div><strong style="color:var(--navy-deep);font-size:.95rem;">🛡️ Evaluasi Kondisi Penyimpanan</strong><p class="muted" style="margin-top:2px;">Audit sanitasi &amp; ruang simpan</p></div><span class="badge badge-blue" id="whScoreBadge">Cek</span></div></div>
+      `;
+    }
+    const gSlot=$("guideMenuSlot");
+    if(gSlot){
+      gSlot.innerHTML=`
+        <div class="card card-accent-green" style="cursor:pointer;" onclick="openSubScreen('sub-guide-sni','guide')"><div style="display:flex;justify-content:space-between;align-items:center;"><div><strong style="color:var(--navy-deep);font-size:.95rem;">📚 Katalog Standar Mutu (SNI)</strong><p class="muted" style="margin-top:2px;">Syarat mutu kadar air &amp; suhu</p></div><span class="badge badge-good">SNI</span></div></div>
+        <div class="card card-accent-purple" style="cursor:pointer;" onclick="openSubScreen('sub-guide-chat','guide')"><div style="display:flex;justify-content:space-between;align-items:center;"><div><strong style="color:var(--navy-deep);font-size:.95rem;">💬 Konsultasi Pakar Agroindustri</strong><p class="muted" style="margin-top:2px;">Tanya jawab bebas pascapanen</p></div><span class="badge badge-ai">AI Chat</span></div></div>
+        <div class="card card-accent-blue" style="cursor:pointer;" onclick="openSubScreen('sub-guide-steps','guide')"><div style="display:flex;justify-content:space-between;align-items:center;"><div><strong style="color:var(--navy-deep);font-size:.95rem;">📖 Panduan Penggunaan</strong><p class="muted" style="margin-top:2px;">Langkah pengoperasian lengkap</p></div><span class="badge badge-blue">Info</span></div></div>
+      `;
+    }
+    const setSlot=$("settingsMenuSlot");
+    if(setSlot){
+      setSlot.innerHTML=`
+        <div class="card card-accent-blue" style="cursor:pointer;" onclick="openSubScreen('sub-set-account','settings')"><div style="display:flex;justify-content:space-between;align-items:center;"><div><strong style="color:var(--navy-deep);font-size:.95rem;">👤 Profil, Foto &amp; Akun</strong><p class="muted" style="margin-top:2px;">Edit identitas, password &amp; foto</p></div><span class="badge badge-good">Aktif</span></div></div>
+        <div class="card card-accent-gold" style="cursor:pointer;" onclick="openSubScreen('sub-set-gemini','settings')"><div style="display:flex;justify-content:space-between;align-items:center;"><div><strong style="color:var(--navy-deep);font-size:.95rem;">✨ Pengaturan API Analisis AI</strong><p class="muted" style="margin-top:2px;">Pasang API Key Gemini</p></div><span class="badge badge-warn" id="apiKeyStatusBadge">Cek</span></div></div>
+        <div class="card card-accent-green" style="cursor:pointer;" onclick="openSubScreen('sub-set-bg','settings')"><div style="display:flex;justify-content:space-between;align-items:center;"><div><strong style="color:var(--navy-deep);font-size:.95rem;">🖼️ Personalisasi Tampilan</strong><p class="muted" style="margin-top:2px;">Ganti gambar latar aplikasi</p></div><span class="badge badge-good">Atur</span></div></div>
+        <div class="card card-accent-purple" style="cursor:pointer;" onclick="openSubScreen('sub-set-feedback','settings')"><div style="display:flex;justify-content:space-between;align-items:center;"><div><strong style="color:var(--navy-deep);font-size:.95rem;">⭐ Rate &amp; Saran Masukan</strong><p class="muted" style="margin-top:2px;">Kirim feedback ke pengembang</p></div><span class="badge badge-ai">Kirim</span></div></div>
+      `;
+    }
+    const cfg=getConfig();
+    const checks=cfg.storageChecks||DEFAULT_CONFIG.storageChecks;
+    if($("whChecklistContainer"))$("whChecklistContainer").innerHTML=checks.map(t=>`<label class="check-item"><input type="checkbox" class="wh-chk" onchange="calcWarehouseScore()" /> ${escapeHtml(t)}</label>`).join("");
+    if(currentUser){renderDashboard();updateApiKeyBadge();calcWarehouseScore();}
+  }
+
+  function openHamburgerMenu(){
+    renderUserAvatars();
+    $("drawerUserName").textContent=currentUser?currentUser.name:"Pengguna";
+    $("drawerUserEmail").textContent=currentUser?currentUser.email:"-";
+    document.querySelectorAll(".drawer-item").forEach(d=>d.classList.remove("active"));
+    const actBtn=$("navDrawer-"+activeParentScreen);if(actBtn)actBtn.classList.add("active");
+    $("drawerBackdrop").classList.add("open");$("hamburgerDrawer").classList.add("open");
+  }
+  function closeHamburgerMenu(){$("drawerBackdrop").classList.remove("open");$("hamburgerDrawer").classList.remove("open");}
+
+  function navTo(screenId,pushHistory=true){
+    closeHamburgerMenu();if(!currentUser)return;
+    stopLiveCamera();activeParentScreen=screenId;activeSubScreen=null;
+    document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+    const t=$("screen-"+screenId);if(t)t.classList.add("active");
+    if(pushHistory)pushNavHistoryState(screenId);
+    if(screenId==="home")renderDashboard();
+    if(screenId==="profile")renderProfileView();
+    if(screenId==="history")renderHistoryList();
+    if(screenId==="predict")refreshAICardStatus();
+    if(screenId==="guide")renderGuideSteps();
+    if(screenId==="settings")loadProfileForm();
+    if(screenId==="about")renderAboutPage();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  function renderProfileView(){
+    if(!currentUser)return;
+    $("profViewName").textContent=currentUser.name||"Pengguna";
+    $("profViewEmail").textContent=currentUser.email||"-";
+    $("profViewOrg").textContent=currentUser.org?("Instansi: "+currentUser.org):"Pengguna MutuAgri";
+    $("profViewOrg2").textContent=currentUser.org||"-";
+    $("profViewId").textContent=currentUser.id||"-";
+    $("profViewJoined").textContent=currentUser.createdAt?formatDateID(currentUser.createdAt):"Terdaftar";
+    const h=getUserHistory(currentUser.id);
+    $("profViewTotalInspections").textContent=h.length+" Kali Pemeriksaan";
+    $("profViewPhoto").src=(currentUser&&currentUser.photoData)?currentUser.photoData:ASSETS.USER;
+  }
+
+  function openSubScreen(subId,parent,pushHistory=true){
+    if(!currentUser)return;
+    if(parent)activeParentScreen=parent;activeSubScreen=subId;
+    document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+    const t=$(subId);if(t)t.classList.add("active");
+    if(pushHistory)pushNavHistoryState(subId);
+    if(subId==="sub-predict-ai")refreshAICardStatus();
+    if(subId==="sub-predict-sensor")onSensorSourceChange();
+    if(subId==="sub-predict-econ")prefillEconomicSim();
+    if(subId==="sub-predict-stock"){const dt=$("lotEntryDate");if(dt&&!dt.value)dt.value=new Date().toISOString().slice(0,10);renderStockLots();}
+    if(subId==="sub-guide-steps")renderGuideSteps();
+    if(subId==="sub-guide-sni")renderSniCatalog();
+    if(subId.startsWith("sub-set-"))loadProfileForm();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  function goBackFromSubScreen(pushHistory=true){
+    stopLiveCamera();navTo(activeParentScreen||"home",pushHistory);
+  }
+
+  function renderAboutPage(){
+    renderCreatorSection();const cfg=getConfig();
+    $("aboutFeaturesList").innerHTML=[
+      ["🌾","Prediksi Mutu:","Perhitungan keseimbangan kadar air akhir, kerusakan, dan mutu."],
+      ["📡","Sensor AI & IoT:","Identifikasi visual mutu via foto kamera dan sensor BLE."],
+      ["✨","Proyeksi AI:","Perkiraan daya simpan 15–180 hari & kalkulasi susut bobot."],
+      ["📦","Monitor Stok:","Pencatatan tanggal masuk dan batas aman penyimpanan lot."]
+    ].map(x=>`<div class="about-list-item"><span>${x[0]}</span><div><strong>${x[1]}</strong> ${x[2]}</div></div>`).join("");
+    $("aboutTechList").innerHTML=[
+      ["🧠","Model Gemini AI:","Visi komputer foto komoditas & penalaran pascapanen."],
+      ["📐","Pemodelan Matematis:","Persamaan EMC dan kinetika kerusakan SNI."],
+      ["📱","Offline-First Web:","Cepat dan responsif untuk smartphone."]
+    ].map(x=>`<div class="about-list-item"><span>${x[0]}</span><div><strong>${x[1]}</strong> ${x[2]}</div></div>`).join("");
+    $("aboutLicenseBox").innerHTML=`<p class="muted"><strong>Hak Cipta &copy; 2026 ${escapeHtml(cfg.creator.name)}.</strong> Seluruh hak cipta dilindungi undang-undang.</p>`;
+  }
+
+  function showMandatoryUpdateModal(rem){
+    pendingCloudUpdate=rem;
+    $("updModalVer").textContent=`Versi Baru: ${rem.appVersion||"Terbaru"} (Saat Ini: ${getConfig().appVersion})`;
+    $("updModalNotes").innerHTML=`<strong>📢 Catatan Pembaruan:</strong><br/>${escapeHtml(rem.announcement||"Pembaruan data dan optimalisasi sistem.")}`;
+    $("mandatoryUpdateModal").classList.add("open");
+  }
+
+  function applyPendingMandatoryUpdate(){
+    if(!pendingCloudUpdate){syncFromCloud(true);return;}
+    const rem=pendingCloudUpdate,db=getEffectiveCloudUrl();
+    saveConfig({...DEFAULT_CONFIG,...rem,cloudDbUrl:db,creator:{...DEFAULT_CONFIG.creator,...(rem.creator||{})},guideSteps:rem.guideSteps||DEFAULT_CONFIG.guideSteps},false);
+    pendingCloudUpdate=null;
+    $("mandatoryUpdateModal").classList.remove("open");
+    initCommoditySelectors();
+    if(currentUser)renderDashboard();
+    playAlertBeep(880,0.25);
+    showToast("✅ Aplikasi berhasil diperbarui ke "+(getConfig().appVersion||"versi terbaru")+"!");
+  }
+
+  function getCommoditiesDB(){const cfg=getConfig();return(cfg.commoditiesDb&&Object.keys(cfg.commoditiesDb).length)?cfg.commoditiesDb:DEFAULT_COMMODITIES_DB;}
+  function initCommoditySelectors(){
+    const db=getCommoditiesDB(),cats=Object.keys(db);
+    ["inCat","senCat"].forEach(id=>{const el=$(id);if(el)el.innerHTML=cats.map(c=>`<option value="${escapeAttr(c)}">${escapeHtmlText(c)}</option>`).join("");});
+    if($("histCatFilter"))$("histCatFilter").innerHTML=`<option value="ALL">🔍 Semua Komoditas</option>`+cats.map(c=>`<option value="${escapeAttr(c)}">${escapeHtmlText(c)}</option>`).join("");
+    if($("sniCatFilter"))$("sniCatFilter").innerHTML=`<option value="ALL">Semua Kategori</option>`+cats.map(c=>`<option value="${escapeAttr(c)}">${escapeHtmlText(c)}</option>`).join("");
+    onCategoryChange("in");onCategoryChange("sen");
+  }
+  function onCategoryChange(p){const db=getCommoditiesDB(),cat=$(p+"Cat").value,list=db[cat]||[];$(p+"Prod").innerHTML=list.map(x=>`<option value="${escapeAttr(x.id)}">${escapeHtmlText(x.name)}</option>`).join("");onProductChange(p);}
+  function onProductChange(p){const db=getCommoditiesDB(),cat=$(p+"Cat").value,pid=$(p+"Prod").value,cw=$(p+"CustomWrap");if(cw)cw.style.display=pid==="kustom"?"block":"none";const sp=(db[cat]||[]).find(x=>x.id===pid)||{maxKA:14,maxDam:2.5,maxMold:1,tempOpt:"25–30°C",rhOpt:"< 70%"};if(p==="in")$("inProdStandardHint").textContent=`Acuan Mutu I: KA ≤ ${sp.maxKA}% • Rusak ≤ ${sp.maxDam}% • Jamur ≤ ${sp.maxMold}%`;}
+  function getSelectedCommodity(p){const db=getCommoditiesDB(),cat=$(p+"Cat").value,pid=$(p+"Prod").value,sp=(db[cat]||[]).find(x=>x.id===pid)||{id:"kustom",name:"Komoditas",maxKA:14,minKA:0,maxDam:2.5,maxMold:1,tempMin:24,tempMax:28,rhMax:70,pests:"Pantau KA & suhu"};let name=sp.name;if(pid==="kustom")name=($(p+"CustomProd")?.value||"").trim()||"Komoditas Kustom";return{category:cat,productId:pid,productName:name,spec:sp};}
+  function renderSniCatalog(){const db=getCommoditiesDB(),f=$("sniCatFilter").value,cats=f==="ALL"?Object.keys(db):[f];let h="";cats.forEach(c=>{if(c.includes("Kustom"))return;h+=`<div style="font-size:.82rem;font-weight:900;color:var(--blue-royal);margin:10px 0 6px;">${escapeHtml(c)}</div>`;(db[c]||[]).forEach(p=>{h+=`<div class="sni-card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;"><strong style="color:var(--navy-deep);font-size:.9rem;">${escapeHtml(p.name)}</strong><span class="badge badge-good">KA ≤ ${p.maxKA}%</span></div><div class="history-meta">Rusak: ${p.maxDam}% • Jamur: ${p.maxMold}%</div></div>`;});});$("sniCatalogList").innerHTML=h;}
+
+  function getUserNotifs(u){return JSON.parse(localStorage.getItem(KEYS.NOTIFS_PREFIX+u)||"[]");}
+  function saveUserNotifs(u,l){localStorage.setItem(KEYS.NOTIFS_PREFIX+u,JSON.stringify(l.slice(0,30)));}
+  function clearWarehouseNotifs(){if(!currentUser)return;saveUserNotifs(currentUser.id,[]);renderWarehouseNotifs();renderDashboard();showToast("Notifikasi dibersihkan.");}
+  function checkWarehouseThresholds(comm,m,t,rh,src){
+    const sp=comm.spec||{},kaMax=sp.maxKA??14,kaMin=sp.minKA??0,tMin=sp.tempMin??20,tMax=sp.tempMax??30,rMax=sp.rhMax??70,alerts=[];
+    if(m>kaMax)alerts.push(`Kadar Air (${m}%) melebihi batas (≤ ${kaMax}%)`);
+    if(kaMin>0&&m<kaMin)alerts.push(`Kadar Air (${m}%) di bawah batas (${kaMin}%)`);
+    if(t>tMax)alerts.push(`Suhu gudang (${t}°C) melebihi batas (${tMax}°C)`);
+    if(t<tMin)alerts.push(`Suhu gudang (${t}°C) di bawah batas (${tMin}°C)`);
+    if(rh>rMax)alerts.push(`Kelembaban (${rh}%) melebihi batas (< ${rMax}%)`);
+    if(alerts.length&&currentUser){
+      const l=getUserNotifs(currentUser.id);
+      l.unshift({id:"ntf_"+Date.now(),timestamp:new Date().toISOString(),product:comm.productName,source:src||"Inspeksi",alerts,values:{moisture:m,temp:t,rh}});
+      saveUserNotifs(currentUser.id,l);playAlertBeep(620,0.22);
+      showToast(`🚨 PERINGATAN: ${alerts[0]}`);renderDashboard();
+    }
+    return alerts;
+  }
+  function buildThresholdAlertHtml(alerts,pn){return alerts?.length?`<div class="alert-danger-card"><strong>🚨 Peringatan Standar Gudang (${escapeHtml(pn)}):</strong><ul style="margin:6px 0 0 18px;">${alerts.map(a=>`<li>${escapeHtml(a)}</li>`).join("")}</ul></div>`:"";}
+  function renderWarehouseNotifs(){if(!currentUser)return;const l=getUserNotifs(currentUser.id),el=$("warehouseNotifList");if(!el)return;el.innerHTML=l.length?l.map(n=>`<div class="alert-danger-card" style="margin-bottom:9px;"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;"><strong>🚨 ${escapeHtml(n.product)}</strong><span class="history-meta">${formatDateID(n.timestamp)}</span></div><div class="history-meta">KA: ${n.values.moisture}% • Suhu: ${n.values.temp}°C • RH: ${n.values.rh}%</div><ul style="margin-left:16px;font-size:.79rem;">${n.alerts.map(a=>`<li>${escapeHtml(a)}</li>`).join("")}</ul></div>`).join(""):`<p class="muted">Belum ada peringatan batas gudang.</p>`;}
+
+  function openCustomFeature(id,parent){const cf=(getConfig().customFeatures||[]).find(x=>x.id===id);if(!cf)return;activeParentScreen=parent||"home";activeSubScreen="screen-custom-view";$("customViewTitle").textContent=(cf.icon?cf.icon+" ":"")+cf.title;$("customViewSub").textContent=cf.subtitle||"Fitur Khusus";$("customViewBody").innerHTML=cf.contentHtml||"<p class='muted'>Konten kosong.</p>";document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$("screen-custom-view").classList.add("active");pushNavHistoryState("customView");window.scrollTo({top:0,behavior:"smooth"});}
+  function applyDevCustomCode(){const cfg=getConfig();$("devCustomStyleTag").textContent=cfg.customCss||"";if(cfg.customJs&&cfg.customJs.trim()){try{new Function(cfg.customJs)();}catch(e){console.warn(e);}}}
+  function handleSecretTap(){secretTapCount++;clearTimeout(secretTapTimer);secretTapTimer=setTimeout(()=>secretTapCount=0,2200);if(secretTapCount>=5){secretTapCount=0;requestCreatorAccess();}}
+
+  const cropState={img:null,key:"",outW:192,outH:192,zoom:1,rot:0,offsetX:0,offsetY:0,dragging:false,lastX:0,lastY:0};
+  function startCropUpload(e,key,outW,outH){const f=e.target.files[0];if(!f)return;e.target.value="";const r=new FileReader();r.onload=ev=>{const img=new Image();img.onload=()=>{cropState.img=img;cropState.key=key;cropState.outW=outW;cropState.outH=outH;cropState.zoom=1;cropState.rot=0;cropState.offsetX=0;cropState.offsetY=0;const c=$("cropCanvas");c.width=260;c.height=Math.round(260/(outW/outH));$("cropZoomSlider").value=1;$("cropZoomVal").textContent="1.0x";drawCropCanvas();$("cropModal").classList.add("open");};img.src=ev.target.result;};r.readAsDataURL(f);}
+  function closeCropModal(){$("cropModal").classList.remove("open");}
+  function onCropZoomChange(v){cropState.zoom=parseFloat(v);$("cropZoomVal").textContent=cropState.zoom.toFixed(2)+"x";drawCropCanvas();}
+  function rotateCrop90(){cropState.rot=(cropState.rot+90)%360;drawCropCanvas();}
+  function resetCropTransform(){cropState.zoom=1;cropState.rot=0;cropState.offsetX=0;cropState.offsetY=0;$("cropZoomSlider").value=1;$("cropZoomVal").textContent="1.0x";drawCropCanvas();}
+  function drawCropCanvas(target=null){const c=target||$("cropCanvas"),ctx=c.getContext("2d"),img=cropState.img;if(!img)return;const cw=c.width,ch=c.height,sf=target?(cw/$("cropCanvas").width):1;ctx.clearRect(0,0,cw,ch);ctx.fillStyle="#0F172A";ctx.fillRect(0,0,cw,ch);const sw=cropState.rot===90||cropState.rot===270,iw=sw?img.height:img.width,ih=sw?img.width:img.height,sc=Math.max(cw/iw,ch/ih)*cropState.zoom;ctx.save();ctx.translate(cw/2+cropState.offsetX*sf,ch/2+cropState.offsetY*sf);ctx.rotate((cropState.rot*Math.PI)/180);ctx.scale(sc,sc);ctx.drawImage(img,-img.width/2,-img.height/2);ctx.restore();}
+  (()=>{const c=$("cropCanvas");c.addEventListener("pointerdown",e=>{cropState.dragging=true;cropState.lastX=e.clientX;cropState.lastY=e.clientY;c.setPointerCapture(e.pointerId);});c.addEventListener("pointermove",e=>{if(!cropState.dragging)return;cropState.offsetX+=e.clientX-cropState.lastX;cropState.offsetY+=e.clientY-cropState.lastY;cropState.lastX=e.clientX;cropState.lastY=e.clientY;drawCropCanvas();});c.addEventListener("pointerup",()=>cropState.dragging=false);c.addEventListener("pointercancel",()=>cropState.dragging=false);})();
+  function applyCropAndSave(){const out=document.createElement("canvas");out.width=cropState.outW;out.height=cropState.outH;drawCropCanvas(out);if(cropState.key==="userPhotoData"){if(!currentUser)return;const url=out.toDataURL("image/jpeg",.78),us=getUsers(),idx=us.findIndex(u=>u.id===currentUser.id);if(idx!==-1){us[idx].photoData=url;saveUsers(us);currentUser=us[idx];}renderUserAvatars();closeCropModal();showToast("📷 Foto profil diperbarui!");return;}const isPng=(cropState.key==="globalLogoData"||cropState.key==="toolbarCampusLogoData"||cropState.key==="toolbarProdiLogoData"),url=isPng?out.toDataURL("image/png"):out.toDataURL("image/jpeg",.72),cfg=getConfig();if(cropState.key==="creatorPhotoData")cfg.creator.photoData=url;else cfg[cropState.key]=url;saveConfig(cfg);refreshMediaThumbnails();closeCropModal();if(getEffectiveCloudUrl())pushConfigToCloud(true);else showToast("✂️ Gambar disimpan!");}
+  function renderUserAvatars(){const src=(currentUser&&currentUser.photoData)?currentUser.photoData:ASSETS.USER;["homeUserPhoto","profUserPhotoPreview","drawerUserAvatar","profViewPhoto"].forEach(id=>{const el=$(id);if(el)el.src=src;});}
+  function clearUserProfilePhoto(){if(!currentUser)return;const us=getUsers(),idx=us.findIndex(u=>u.id===currentUser.id);if(idx!==-1){us[idx].photoData="";saveUsers(us);currentUser=us[idx];}renderUserAvatars();showToast("Foto profil dihapus.");}
+
+  function setSensorBadgeState(cls,txt){["sensorBadge","sensorBadgeSub"].forEach(id=>{const el=$(id);if(el){el.className=cls;el.textContent=txt;}});}
+  function onSensorSourceChange(){const src=$("sensorSourceSelect").value;$("sensorCameraWrap").style.display=src==="camera"?"block":"none";$("sensorAutoControls").style.display=src==="camera"?"none":"block";$("sensorEndpointWrap").style.display=src==="iot_http"?"block":"none";if(src!=="camera")stopLiveCamera();if(src==="iot_http"&&!$("sensorEndpointUrl").value&&getConfig().iotSensorUrl)$("sensorEndpointUrl").value=getConfig().iotSensorUrl;if(isSensorRunning)stopAutoSensor();}
+  async function toggleLiveCamera(){if(liveCamStream){stopLiveCamera();return;}if(!navigator.mediaDevices?.getUserMedia){showToast("Pilih foto dari galeri.");return;}try{liveCamStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"},audio:false});const v=$("sensorCamVideo");v.srcObject=liveCamStream;v.style.display="block";$("sensorCamImg").style.display="none";$("camPreviewBox").style.display="block";$("btnSnapCam").style.display="inline-flex";$("btnOpenLiveCam").textContent="⏹ Tutup Kamera";$("sensorStatusText").textContent="Kamera Aktif";}catch(err){showToast("Kamera gagal dibuka: "+err.message);}}
+  function stopLiveCamera(){if(liveCamStream){liveCamStream.getTracks().forEach(t=>t.stop());liveCamStream=null;}const v=$("sensorCamVideo");if(v){v.srcObject=null;v.style.display="none";}if($("btnOpenLiveCam"))$("btnOpenLiveCam").textContent="📷 Kamera Langsung";if($("btnSnapCam"))$("btnSnapCam").style.display="none";}
+  function snapLiveCamera(){const v=$("sensorCamVideo");if(!v?.videoWidth)return;const c=document.createElement("canvas");c.width=Math.min(720,v.videoWidth);c.height=Math.round(v.videoHeight*(c.width/v.videoWidth));c.getContext("2d").drawImage(v,0,0,c.width,c.height);capturedCamBase64=c.toDataURL("image/jpeg",.78);playAlertBeep(980,0.12);stopLiveCamera();showCapturedCamPreview(capturedCamBase64);}
+  function handleSensorPhotoUpload(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{const i=new Image();i.onload=()=>{const c=document.createElement("canvas");c.width=Math.min(720,i.width);c.height=Math.round(i.height*(c.width/i.width));c.getContext("2d").drawImage(i,0,0,c.width,c.height);capturedCamBase64=c.toDataURL("image/jpeg",.78);stopLiveCamera();showCapturedCamPreview(capturedCamBase64);};i.src=ev.target.result;};r.readAsDataURL(f);}
+  function showCapturedCamPreview(u){$("sensorCamImg").src=u;$("sensorCamImg").style.display="block";$("camPreviewBox").style.display="block";$("btnAnalyzeCamAI").style.display="flex";$("sensorStatusText").textContent="Foto Siap Diidentifikasi";}
+  
+  async function analyzeCameraWithAI(){
+    if(!capturedCamBase64){showToast("Ambil foto dulu.");return;}
+    if(!navigator.onLine){showToast("Butuh koneksi internet.");return;}
+    const s=getUserSettings(currentUser.id),key=(s.geminiApiKey||"").trim();
+    if(!key){showToast("Pasang API Key Gemini di Setelan.");openSubScreen("sub-set-gemini","settings");return;}
+    const comm=getSelectedCommodity("sen"),btn=$("btnAnalyzeCamAI"),orig=btn.innerHTML;
+    btn.disabled=true;btn.innerHTML=`<span class="spinner"></span> Menganalisis...`;
+    setSensorBadgeState("badge badge-ai","SCANNING");
+    try{
+      const model=s.geminiModel||"gemini-3.8-flash",prompt=`Amati foto komoditas "${comm.productName}". Balas format JSON murni: {"moisture_est":angka,"damaged_pct":angka,"mold_pct":angka,"temp_est":28,"rh_est":70,"visual_notes":"keterangan fisik"}`;
+      const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify({contents:[{parts:[{text:prompt},{inlineData:{mimeType:"image/jpeg",data:capturedCamBase64.split(",")[1]}}]}],generationConfig:{temperature:.2,responseMimeType:"application/json"}})});
+      const data=await res.json();if(!res.ok)throw new Error(data?.error?.message||"HTTP "+res.status);
+      const bt="\x60\x60\x60",v=JSON.parse((data?.candidates?.[0]?.content?.parts?.[0]?.text||"").split(bt+"json").join("").split(bt).join("").trim());
+      const m=Number(parseFloat(v.moisture_est??comm.spec.maxKA).toFixed(2)),dam=Number(parseFloat(v.damaged_pct??2).toFixed(2)),mold=Number(parseFloat(v.mold_pct??1).toFixed(2)),tEst=parseFloat(v.temp_est??28),rhEst=parseFloat(v.rh_est??70),out=classifyQualityBySpec(comm,m,dam,mold,tEst,rhEst,30,v.visual_notes),alerts=checkWarehouseThresholds(comm,m,tEst,rhEst,"Kamera AI"),rec={id:"pred_"+Date.now(),timestamp:new Date().toISOString(),source:"Kamera AI",commodity:comm,inputs:{moisture:m,temp:tEst,rh:rhEst,days:30},outputs:out,alerts,aiAnalysis:null};
+      const h=getUserHistory(currentUser.id);h.unshift(rec);saveUserHistory(currentUser.id,h);
+      activePrediction=rec;displayPredictionResult(rec,false);
+      $("sensorLastRead").textContent=`KA~${m}% | Rusak:${dam}%`;$("sensorStatusText").textContent="📷 "+out.gradeLabel;setSensorBadgeState("badge badge-good","CAM OK");
+      const sta=$("sensorThresholdAlert");if(alerts.length){sta.style.display="block";sta.innerHTML=buildThresholdAlertHtml(alerts,comm.productName);}else sta.style.display="none";
+      $("sensorLiveResultBox").style.display="block";$("sensorLiveGradeTitle").textContent=`📷 ${comm.productName}: ${out.gradeLabel}`;$("sensorLiveSummaryText").innerHTML=`KA: <strong>${m}%</strong> • Rusak: <strong>${dam}%</strong> • Jamur: <strong>${mold}%</strong>`;
+      playAlertBeep(880,0.16);showToast("Identifikasi selesai!");
+    }catch(err){setSensorBadgeState("badge badge-bad","ERROR");showToast("Gagal: "+err.message);}finally{btn.disabled=false;btn.innerHTML=orig;}
+  }
+
+  function toggleAutoSensor(){if(isSensorRunning)stopAutoSensor();else startAutoSensor();}
+  async function startAutoSensor(){
+    const src=$("sensorSourceSelect").value;
+    if(src==="ble"){await connectBleSensor();return;}
+    if(src==="iot_http"&&!$("sensorEndpointUrl").value.trim()){showToast("Isi URL endpoint IoT.");return;}
+    isSensorRunning=true;$("sensorPulseDot").classList.add("on");$("sensorStatusText").textContent="Auto-Sensor Aktif...";setSensorBadgeState("badge badge-good","LIVE");
+    $("btnToggleSensor").className="btn btn-danger";$("btnToggleSensor").textContent="⏹ Hentikan";
+    await readSensorOnce(false);clearInterval(sensorInterval);sensorInterval=setInterval(()=>readSensorOnce(false),5000);
+  }
+  function stopAutoSensor(){isSensorRunning=false;clearInterval(sensorInterval);sensorInterval=null;$("sensorPulseDot").classList.remove("on");$("sensorStatusText").textContent="Sensor Dihentikan";setSensorBadgeState("badge badge-blue","Siap");$("btnToggleSensor").className="btn btn-cyan";$("btnToggleSensor").textContent="📡 Aktifkan Auto-Sensor";}
+  async function readSensorOnce(manual=false){
+    const src=$("sensorSourceSelect").value,comm=getSelectedCommodity("sen"),base=comm.spec.maxKA>40?80:comm.spec.maxKA;
+    try{
+      let r=null;
+      if(src==="sim_safe")r={moisture:Number((base-1+Math.random()).toFixed(1)),temp:Number((25+Math.random()*2).toFixed(1)),rh:Number((58+Math.random()*5).toFixed(1)),days:30};
+      else if(src==="sim_risk")r={moisture:Number((base+3+Math.random()).toFixed(1)),temp:Number((32+Math.random()*2).toFixed(1)),rh:Number((80+Math.random()*5).toFixed(1)),days:30};
+      else if(src==="iot_http"){const u=$("sensorEndpointUrl").value.trim();if(!u)return;const res=await fetch(u+(u.includes("?")?"&":"?")+"t="+Date.now()),d=await res.json();r={moisture:parseFloat(d.moisture??base),temp:parseFloat(d.temp??28),rh:parseFloat(d.rh??70),days:parseInt(d.days??30,10)};}
+      else if(src==="ble"){await connectBleSensor();return;}
+      if(r)applySensorReadingAndIdentify(r,comm,manual);
+    }catch(err){$("sensorStatusText").textContent="Gagal: "+err.message;if(manual)showToast(err.message);}
+  }
+  async function connectBleSensor(){
+    if(!navigator.bluetooth){showToast("Browser tidak mendukung BLE.");return;}
+    try{
+      const dev=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:["0000ffe0-0000-1000-8000-00805f9b34fb","181a"]}),srv=await dev.gatt.connect(),svs=await srv.getPrimaryServices();
+      bleCharacteristic=(await svs[0].getCharacteristics())[0];isSensorRunning=true;$("sensorPulseDot").classList.add("on");$("sensorStatusText").textContent="BLE: "+(dev.name||"Sensor");setSensorBadgeState("badge badge-good","BLE");
+      $("btnToggleSensor").className="btn btn-danger";$("btnToggleSensor").textContent="⏹ Putus BLE";
+      await bleCharacteristic.startNotifications();
+      bleCharacteristic.addEventListener("characteristicvaluechanged",ev=>{
+        const txt=new TextDecoder().decode(ev.target.value).trim(),comm=getSelectedCommodity("sen");
+        try{const o=JSON.parse(txt);applySensorReadingAndIdentify({moisture:parseFloat(o.moisture??14),temp:parseFloat(o.temp??28),rh:parseFloat(o.rh??70),days:30},comm,false);}
+        catch{const p=txt.split(",").map(Number);if(p.length>=3)applySensorReadingAndIdentify({moisture:p[0],temp:p[1],rh:p[2],days:30},comm,false);}
+      });
+    }catch(err){showToast("BLE: "+err.message);}
+  }
+  function applySensorReadingAndIdentify(r,comm,save=false){
+    $("inCat").value=comm.category;onCategoryChange("in");$("inProd").value=comm.productId;onProductChange("in");
+    $("inMoisture").value=r.moisture;$("inTemp").value=r.temp;$("inRH").value=r.rh;$("inDays").value=r.days;
+    $("sensorLastRead").textContent=`KA:${r.moisture}% | ${r.temp}°C | RH:${r.rh}%`;
+    const out=predictCommodityQualityML(comm,r.moisture,r.temp,r.rh,r.days),alerts=checkWarehouseThresholds(comm,r.moisture,r.temp,r.rh,"Auto-Sensor"),rec={id:"pred_"+Date.now(),timestamp:new Date().toISOString(),source:"Auto-Sensor",commodity:comm,inputs:r,outputs:out,alerts,aiAnalysis:null};
+    if($("sensorAutoSaveChk").checked||save){const h=getUserHistory(currentUser.id);h.unshift(rec);saveUserHistory(currentUser.id,h);}
+    activePrediction=rec;displayPredictionResult(rec,false);
+    const sta=$("sensorThresholdAlert");if(alerts.length){sta.style.display="block";sta.innerHTML=buildThresholdAlertHtml(alerts,comm.productName);}else sta.style.display="none";
+    $("sensorLiveResultBox").style.display="block";$("sensorLiveGradeTitle").textContent=`📡 ${comm.productName}: ${out.gradeLabel}`;
+    $("sensorLiveSummaryText").innerHTML=`KA: <strong>${out.finalMoisture}%</strong> • Rusak: <strong>${out.damagedSeeds}%</strong>`;
+    if(alerts.length||out.gradeCode>=3)$("sensorStatusText").textContent="⚠️ "+out.gradeLabel;else if(isSensorRunning)$("sensorStatusText").textContent="✅ "+out.gradeLabel;
+  }
+
+  function classifyQualityBySpec(comm,mf,dam,mold,T,RH,days,note=""){
+    const sp=comm.spec,isFresh=sp.maxKA>40;let gc=4,gl="Mutu IV (Kritis)";
+    if(!isFresh){
+      if(mf<=sp.maxKA&&dam<=sp.maxDam&&mold<=sp.maxMold){gc=1;gl="Mutu I (Prima)";}
+      else if(mf<=sp.maxKA+1.5&&dam<=sp.maxDam*2&&mold<=sp.maxMold*2){gc=2;gl="Mutu II (Baik)";}
+      else if(mf<=sp.maxKA+3&&dam<=sp.maxDam*3.5&&mold<=sp.maxMold*4){gc=3;gl="Mutu III (Sedang)";}
+    }else{
+      if(mf>=sp.minKA&&mf<=sp.maxKA&&dam<=sp.maxDam&&mold<=sp.maxMold){gc=1;gl="Mutu I (Prima)";}
+      else if(dam<=sp.maxDam*2&&mold<=sp.maxMold*2){gc=2;gl="Mutu II (Baik)";}
+      else if(dam<=sp.maxDam*3&&mold<=sp.maxMold*3){gc=3;gl="Mutu III (Sedang)";}
+    }
+    return{finalMoisture:mf,damagedSeeds:dam,moldSeeds:mold,gradeCode:gc,gradeLabel:gl,explanations:{moisture:`Kadar air: ${mf}%.`,damaged:`Kerusakan: ${dam}%.`,mold:`Indikasi jamur: ${mold}%.`,grade:`Status: ${gl}.`}};
+  }
+  function predictCommodityQualityML(comm,M0,T,RH,days){
+    const sp=comm.spec;
+    if(sp.maxKA>40){const loss=Math.max(0,(75-RH)*.04+(T-24)*.12)*(days/30),mf=Number(Math.max(40,Math.min(92,M0-loss)).toFixed(2)),mold=Number(Math.min(90,Math.max(.2,(Math.max(0,RH-75)/25*12+Math.max(0,T-28)*.05*8)*(days/20))).toFixed(2)),dam=Number(Math.min(95,Math.max(mold,mold*1.15+loss*.4)).toFixed(2));return classifyQualityBySpec(comm,mf,dam,mold,T,RH,days);}
+    const rh=Math.min(.98,Math.max(.15,RH/100)),emcD=Math.pow((-Math.log(1-rh))/(.00008654*(T+49.81)),1/1.8634),emcW=((emcD/(100+emcD))*100)*(sp.maxKA/14),k=.045*Math.exp(.032*(T-25)),mf=Number(Math.min(42,Math.max(5,emcW+(M0-emcW)*Math.exp(-k*days))).toFixed(2)),avg=(M0+mf)/2;
+    let mold=100*(1-Math.exp(-((.018*Math.pow(Math.max(0,avg-(sp.maxKA-1)),1.45)+.025*Math.max(0,(RH-65)/35))*(.45+.9*Math.exp(-Math.pow((T-30)/11,2))))*(days/12)));
+    if(avg<=sp.maxKA-1.2&&RH<=65)mold=Math.min(mold,.5);mold=Number(Math.min(95,Math.max(.1,mold)).toFixed(2));
+    const dam=Number(Math.min(98,Math.max(mold,mold*.65+(100-mold*.65)*(1-Math.exp(-(.015*Math.pow(Math.max(0,avg-(sp.maxKA-1.8)),1.3)+Math.max(0,T-26)*.035+.012*Math.max(0,(RH-65)/35))*(days/18))))).toFixed(2));
+    return classifyQualityBySpec(comm,mf,dam,mold,T,RH,days);
+  }
+  
+  function runPrediction(e){
+    e.preventDefault();
+    const comm=getSelectedCommodity("in"),m=parseFloat($("inMoisture").value),t=parseFloat($("inTemp").value),rh=parseFloat($("inRH").value),d=parseInt($("inDays").value,10),out=predictCommodityQualityML(comm,m,t,rh,d),alerts=checkWarehouseThresholds(comm,m,t,rh,"Prediksi Manual"),rec={id:"pred_"+Date.now(),timestamp:new Date().toISOString(),source:"Manual",commodity:comm,inputs:{moisture:m,temp:t,rh,days:d},outputs:out,alerts,aiAnalysis:null};
+    const h=getUserHistory(currentUser.id);h.unshift(rec);saveUserHistory(currentUser.id,h);
+    activePrediction=rec;displayPredictionResult(rec,true);
+    playAlertBeep(780,0.15);if(!alerts.length)showToast(`Prediksi tersimpan!`);
+  }
+  function displayPredictionResult(rec,open=true){
+    const out=rec.outputs,comm=rec.commodity||{category:"Biji-bijian",productName:"Jagung Pipil",spec:getCommoditiesDB()["Biji-bijian / Serealia"][0]};
+    $("menuCardResult").style.display="block";$("menuCardAI").style.display="block";
+    $("resCommoditySub").textContent=`${comm.category} • ${comm.productName}`;$("bannerProdLabel").textContent=`MUTU ${comm.productName.toUpperCase()}`;
+    $("resTimeBadge").textContent=formatDateID(rec.timestamp);$("resFinalMoisture").textContent=out.finalMoisture+"%";
+    $("resDamaged").textContent=out.damagedSeeds+"%";$("resMold").textContent=out.moldSeeds+"%";$("resGrade").textContent=out.gradeLabel;
+    $("gradeBanner").className="grade-banner "+(out.gradeCode<=2?"gb-good":out.gradeCode===3?"gb-warn":"gb-bad");$("bannerGradeText").textContent=out.gradeLabel;
+    $("bar-moisture").style.width=Math.min(100,(out.finalMoisture/30)*100)+"%";$("bar-damaged").style.width=Math.min(100,out.damagedSeeds*3)+"%";
+    $("bar-mold").style.width=Math.min(100,out.moldSeeds*4)+"%";$("bar-grade").style.width=(out.gradeCode===1?100:out.gradeCode===2?80:out.gradeCode===3?55:25)+"%";
+    const tb=$("thresholdAlertBanner");if(rec.alerts&&rec.alerts.length){tb.style.display="block";tb.innerHTML=buildThresholdAlertHtml(rec.alerts,comm.productName);}else tb.style.display="none";
+    selectVarExplain("moisture");refreshAICardStatus();
+    if(rec.aiAnalysis)renderAIResult(rec.aiAnalysis);else $("aiResultContainer").innerHTML="";
+    if(open)openSubScreen("sub-predict-result","predict");
+  }
+  function selectVarExplain(k){if(!activePrediction)return;document.querySelectorAll(".var-btn").forEach(b=>b.classList.remove("selected"));$("varBtn-"+k).classList.add("selected");$("varExplainBox").innerHTML=`<strong>Variabel Mutu</strong>${activePrediction.outputs.explanations[k]}`;}
+
+  function prefillEconomicSim(){if(!activePrediction)return;const c=activePrediction.outputs.gradeCode;$("ecDiscount").value=c===1?0:c===2?6:c===3?14:25;$("ecWeight").value=$("aiBatchWeight")?.value||1000;}
+  function runEconomicSim(){const w=parseFloat($("ecWeight").value||"0"),pr=parseFloat($("ecPrice").value||"0"),dc=parseFloat($("ecDiscount").value||"0"),dryC=parseFloat($("ecDryCost").value||"0"),m0=activePrediction?activePrediction.inputs.moisture:20,tKA=activePrediction?.commodity?.spec?.maxKA||14,revNow=w*pr*(1-dc/100);let dw=w,tc=0;if(tKA<=40&&m0>tKA){dw=w*((100-m0)/(100-tKA));tc=w*dryC;}const revDry=(dw*pr)-tc,diff=revDry-revNow,fmt=n=>"Rp "+Math.round(n).toLocaleString("id-ID");$("ecResultBox").innerHTML=`<div class="stats-grid"><div class="stat-box-light"><div class="stat-label">Jual Langsung</div><div class="stat-val">${fmt(revNow)}</div></div><div class="stat-box-light"><div class="stat-label">Setelah Mutu I</div><div class="stat-val" style="color:#15803D;">${fmt(revDry)}</div></div></div><div class="explain-box" style="margin-top:8px;"><strong>${diff>=0?"📈 Keuntungan Tambahan: +"+fmt(diff):"⚠️ Jual langsung lebih menguntungkan: "+fmt(Math.abs(diff))}</strong>Berat akhir: ${dw.toFixed(1)} kg, biaya: ${fmt(tc)}.</div>`;}
+  function getUserStock(u){return JSON.parse(localStorage.getItem(KEYS.STOCK_PREFIX+u)||"[]");}
+  function saveUserStock(u,l){localStorage.setItem(KEYS.STOCK_PREFIX+u,JSON.stringify(l));}
+  function saveActiveToWarehouseStock(){if(!activePrediction)return;const comm=activePrediction.commodity?.productName||"Komoditas",est=activePrediction.outputs.gradeCode<=2?60:21,todayStr=new Date().toISOString().slice(0,10),l=getUserStock(currentUser.id);l.unshift({id:"lot_"+Date.now(),name:"Lot "+comm+" #"+(l.length+1),product:comm,weight:parseFloat($("aiBatchWeight")?.value||"1000"),maxDays:est,entryDate:todayStr,createdAt:new Date().toISOString()});saveUserStock(currentUser.id,l);renderDashboard();showToast("Disimpan ke stok!");}
+  function addWarehouseLot(e){e.preventDefault();const l=getUserStock(currentUser.id),entryDate=$("lotEntryDate").value||new Date().toISOString().slice(0,10);l.unshift({id:"lot_"+Date.now(),name:$("lotName").value.trim(),product:$("lotProd").value.trim(),weight:parseFloat($("lotWeight").value),maxDays:parseInt($("lotMaxDays").value,10),entryDate,createdAt:new Date().toISOString()});saveUserStock(currentUser.id,l);$("lotName").value="";$("lotProd").value="";renderStockLots();renderDashboard();showToast("Lot ditambahkan!");}
+  function deleteStockLot(id){saveUserStock(currentUser.id,getUserStock(currentUser.id).filter(x=>x.id!==id));renderStockLots();renderDashboard();showToast("Lot dihapus.");}
+  function formatDayOnlyID(str){try{return new Date(str.length===10?str+"T00:00:00":str).toLocaleDateString("id-ID",{day:"2-digit",month:"short",year:"numeric"});}catch{return str;}}
+  function renderStockLots(){if(!currentUser)return;const l=getUserStock(currentUser.id),el=$("stockLotList");if(!el)return;if(!l.length){el.innerHTML=`<p class="muted">Belum ada stok.</p>`;return;}const tm=new Date();tm.setHours(0,0,0,0);el.innerHTML=l.map(x=>{const bs=x.entryDate||x.createdAt.slice(0,10),ed=new Date(bs+"T00:00:00"),rem=x.maxDays-Math.max(0,Math.floor((tm.getTime()-ed.getTime())/86400000));return `<div class="history-item ${rem<=0?'h-bad':rem<=14?'h-warn':'h-good'}"><div class="history-top"><div><strong>${escapeHtml(x.name)}</strong><div class="history-meta">${escapeHtml(x.product)} • ${x.weight} Kg</div><div class="history-meta">Masuk: <strong>${formatDayOnlyID(bs)}</strong></div></div><span class="badge ${rem<=0?'badge-bad':rem<=14?'badge-warn':'badge-good'}">${rem<=0?"Lewat Batas!":`Sisa ${rem} Hari`}</span></div><button type="button" class="btn btn-danger btn-sm" onclick="deleteStockLot('${x.id}')">Hapus</button></div>`;}).join("");}
+
+  function refreshAICardStatus(){if(!currentUser)return;const nb=$("aiNoticeBox"),tag=$("aiModeTag"),btn=$("btnRunAI");if(!nb||!tag||!btn)return;const on=navigator.onLine,s=getUserSettings(currentUser.id),hk=!!(s.geminiApiKey&&s.geminiApiKey.trim().length>10);if(!on){tag.className="badge badge-warn";tag.textContent="Offline";nb.innerHTML=`<div class="explain-box" style="background:#FEF3C7;border-color:#FDE68A;">Nyalakan internet untuk Analisis AI.</div>`;btn.disabled=true;}else if(!hk){tag.className="badge badge-warn";tag.textContent="API Kosong";nb.innerHTML=`<div class="explain-box">Pasang API Key Gemini di Setelan.</div>`;btn.disabled=true;}else{tag.className="badge badge-good";tag.textContent="Online & Siap";nb.innerHTML="";btn.disabled=false;}}
+  async function runGenerativeAnalysis(tid=null){const rec=tid?getUserHistory(currentUser.id).find(r=>r.id===tid):activePrediction;if(!rec)return;if(!navigator.onLine){showToast("Anda offline.");return;}const s=getUserSettings(currentUser.id),key=(s.geminiApiKey||"").trim();if(!key){openSubScreen("sub-set-gemini","settings");return;}const comm=rec.commodity||{category:"Biji-bijian",productName:"Jagung Pipil",spec:getCommoditiesDB()["Biji-bijian / Serealia"][0]},w=parseFloat($("aiBatchWeight")?.value||"1000")||1000,dm=$("aiDryMethod")?.value||"Jemur Matahari",btn=$("btnRunAI"),orig=btn.innerHTML;btn.disabled=true;btn.innerHTML=`<span class="spinner"></span> Menghitung...`;const model=s.geminiModel||"gemini-3.8-flash",prompt=`Pakar agroindustri pascapanen. Komoditas ${comm.productName}, KA Awal ${rec.inputs.moisture}%, Suhu ${rec.inputs.temp}°C, Bobot ${w} kg, Metode ${dm}. Balas JSON: {"analisis_prediksi":"...","proyeksi_umur_simpan":"15-180 hari","pengeringan_susut_bobot":"susut bobot","risiko_jamur_mikroorganisme":"risiko","saran_tindakan":"saran"}`;try{const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:.3,responseMimeType:"application/json"}})});const data=await res.json();if(!res.ok)throw new Error(data?.error?.message||"HTTP "+res.status);const raw=data?.candidates?.[0]?.content?.parts?.[0]?.text||"",bt="\x60\x60\x60",p=JSON.parse(raw.split(bt+"json").join("").split(bt).join("").trim());const aiObj={model:"Analisis AI",generatedAt:new Date().toISOString(),sections:p},h=getUserHistory(currentUser.id),idx=h.findIndex(r=>r.id===rec.id);if(idx!==-1){h[idx].aiAnalysis=aiObj;saveUserHistory(currentUser.id,h);activePrediction=h[idx];}renderAIResult(aiObj);playAlertBeep(880,0.2);showToast("Analisis AI selesai!");}catch(err){$("aiResultContainer").innerHTML=`<div class="explain-box" style="background:#FEE2E2;">Gagal: ${escapeHtml(err.message)}</div>`;}finally{btn.disabled=false;btn.innerHTML=orig;refreshAICardStatus();}}
+  function renderAIResult(o){const s=o.sections||{};$("aiResultContainer").innerHTML=`<div class="ai-section"><h4>📊 Analisis Mutu</h4><p>${escapeHtml(s.analisis_prediksi||"-")}</p></div><div class="ai-section" style="border-left-color:#7C3AED;"><h4>⏱️ Proyeksi Umur Simpan</h4><p>${escapeHtml(s.proyeksi_umur_simpan||"-")}</p></div><div class="ai-section" style="border-left-color:#F97316;"><h4>☀️ Pengeringan &amp; Susut Bobot</h4><p>${escapeHtml(s.pengeringan_susut_bobot||"-")}</p></div><div class="ai-section" style="border-left-color:#16A34A;"><h4>✅ Saran Tindakan</h4><p>${escapeHtml(s.saran_tindakan||"-")}</p></div>`;}
+  async function sendExpertChat(e){e.preventDefault();const inp=$("expertChatInput"),q=inp.value.trim();if(!q||!navigator.onLine)return;const s=getUserSettings(currentUser.id),key=(s.geminiApiKey||"").trim();if(!key){openSubScreen("sub-set-gemini","settings");return;}const box=$("expertChatBox");box.innerHTML+=`<div class="chat-msg chat-user">${escapeHtml(q)}</div>`;inp.value="";const btn=$("btnSendChat");btn.disabled=true;btn.textContent="...";try{const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(s.geminiModel||"gemini-3.8-flash")}:generateContent`,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify({contents:[{parts:[{text:`Pakar agroindustri pascapanen MutuAgri. Jawab ringkas:\n${q}`}]}]})});const data=await res.json();box.innerHTML+=`<div class="chat-msg chat-ai">${escapeHtml(data?.candidates?.[0]?.content?.parts?.[0]?.text||"-")}</div>`;playAlertBeep(700,0.12);}catch(err){box.innerHTML+=`<div class="chat-msg chat-ai" style="color:red;">Gagal: ${escapeHtml(err.message)}</div>`;}finally{btn.disabled=false;btn.textContent="Kirim";box.scrollTop=box.scrollHeight;}}
+
+  function renderHistoryList(){const all=getUserHistory(currentUser.id),f=$("histCatFilter")?.value||"ALL",list=f==="ALL"?all:all.filter(i=>(i.commodity?.category||"Biji-bijian / Serealia")===f),el=$("historyList");$("histCountBadge").textContent=list.length;el.innerHTML=list.length?list.map(i=>`<div class="history-item ${getHistoryBorderClass(i.outputs.gradeCode)}"><div class="history-top"><div><strong>${escapeHtml(i.commodity?.productName||"Jagung Pipil")} • ${i.outputs.gradeLabel}</strong><div class="history-meta">${formatDateID(i.timestamp)}</div></div><span class="badge ${i.aiAnalysis?'badge-ai':getGradeBadgeClass(i.outputs.gradeCode)}">${i.aiAnalysis?"✨ AI":"Lokal"}</span></div><div class="history-chips"><span class="chip">KA: ${i.outputs.finalMoisture}%</span><span class="chip">Suhu: ${i.inputs.temp}°C</span><span class="chip">RH: ${i.inputs.rh}%</span></div><div style="display:flex;gap:7px;"><button type="button" class="btn btn-primary btn-sm" onclick="openHistoryModal('${i.id}')">Detail</button><button type="button" class="btn btn-danger btn-sm" onclick="deleteHistoryItem('${i.id}')">Hapus</button></div></div>`).join(""):`<p class="muted">Belum ada riwayat.</p>`;}
+  function openHistoryModal(id){const i=getUserHistory(currentUser.id).find(r=>r.id===id);if(!i)return;$("historyModalBody").innerHTML=`<strong>${escapeHtml(i.commodity?.productName||"Jagung Pipil")}</strong><div class="history-meta" style="margin-bottom:8px;">${formatDateID(i.timestamp)}</div><div class="stats-grid"><div class="stat-box-light"><div class="stat-label">KA Akhir</div><div class="stat-val">${i.outputs.finalMoisture}%</div></div><div class="stat-box-light"><div class="stat-label">Mutu</div><div class="stat-val">${i.outputs.gradeLabel}</div></div></div><div style="display:flex;gap:8px;margin-top:12px;"><button type="button" class="btn btn-green btn-sm" onclick="shareReportWhatsApp('${i.id}')">💬 Kirim WA</button><button type="button" class="btn btn-outline btn-sm" onclick="printReportPDF('${i.id}')">🖨️ Cetak</button></div>`;$("historyModal").classList.add("open");}
+  function shareReportWhatsApp(id){const i=getUserHistory(currentUser.id).find(r=>r.id===id);if(!i)return;const m=`*LAPORAN MUTU*\nKomoditas: ${i.commodity?.productName}\nKA Akhir: ${i.outputs.finalMoisture}%\nMutu: ${i.outputs.gradeLabel}`;window.open("https://wa.me/?text="+encodeURIComponent(m),"_blank");}
+  function printReportPDF(id){const i=getUserHistory(currentUser.id).find(r=>r.id===id);if(!i)return;$("printReportArea").innerHTML=`<h2>Laporan Mutu</h2><p>Komoditas: ${escapeHtml(i.commodity?.productName)}</p><p>Hasil: ${i.outputs.gradeLabel} (KA ${i.outputs.finalMoisture}%)</p>`;window.print();}
+  function deleteHistoryItem(id){saveUserHistory(currentUser.id,getUserHistory(currentUser.id).filter(r=>r.id!==id));renderHistoryList();showToast("Dihapus.");}
+  function clearUserHistory(){if(!confirm("Hapus seluruh riwayat?"))return;saveUserHistory(currentUser.id,[]);renderHistoryList();showToast("Riwayat dibersihkan.");}
+
+  function getGradeBadgeClass(c){return(c===1||c===2)?"badge-good":c===3?"badge-warn":"badge-bad";}
+  function getHistoryBorderClass(c){return(c===1||c===2)?"h-good":c===3?"h-warn":"h-bad";}
+  function calcWarehouseScore(){const chks=document.querySelectorAll(".wh-chk");let wc=0;chks.forEach(c=>{if(c.checked)wc++;});const sc=chks.length?Math.round((wc/chks.length)*100):0;["whScoreBadge","whScoreBadgeSub"].forEach(id=>{const el=$(id);if(el)el.textContent=sc+"%";});if($("whScoreResult"))$("whScoreResult").innerHTML=`<strong>Skor Kondisi: ${sc}%</strong>${sc>=80?"Aman Terkendali":"Perlu Perbaikan"}`;}
+  function setRating(n){selectedRating=n;document.querySelectorAll("#starRow .star-btn").forEach((b,idx)=>b.classList.toggle("lit",idx<n));$("ratingLabelText").textContent=n+"/5 Bintang";}
+  async function submitFeedback(e){e.preventDefault();if(!selectedRating){showToast("Pilih bintang.");return;}const item={id:"fb_"+Date.now(),userName:currentUser.name,rating:selectedRating,category:$("fbCategory").value,message:$("fbMessage").value.trim(),createdAt:new Date().toISOString()},l=JSON.parse(localStorage.getItem(KEYS.FEEDBACK)||"[]");l.unshift(item);localStorage.setItem(KEYS.FEEDBACK,JSON.stringify(l));$("fbMessage").value="";setRating(0);playAlertBeep(880,0.15);showToast("Terima kasih atas masukan Anda!");}
+  function getUserBgSettings(uid){try{return JSON.parse(localStorage.getItem(KEYS.USER_BG_PREFIX+uid)||"{}");}catch{return{};}}
+  function uploadUserBackground(e){const f=e.target.files[0];if(!f||!currentUser)return;const r=new FileReader();r.onload=ev=>{const bg=getUserBgSettings(currentUser.id);bg.bgData=ev.target.result;bg.opacity=parseFloat($("userBgOpacity").value||".86");localStorage.setItem(KEYS.USER_BG_PREFIX+currentUser.id,JSON.stringify(bg));applyBackgroundLayer();showToast("Wallpaper diperbarui!");};r.readAsDataURL(f);}
+  function updateUserBgOpacity(v){$("userBgOpVal").textContent=Math.round(v*100)+"%";if(!currentUser)return;const bg=getUserBgSettings(currentUser.id);bg.opacity=parseFloat(v);localStorage.setItem(KEYS.USER_BG_PREFIX+currentUser.id,JSON.stringify(bg));applyBackgroundLayer();}
+  function resetUserBackground(){if(!currentUser)return;localStorage.removeItem(KEYS.USER_BG_PREFIX+currentUser.id);applyBackgroundLayer();showToast("Wallpaper di-reset.");}
+  function applyBackgroundLayer(){const cfg=getConfig(),uBg=currentUser?getUserBgSettings(currentUser.id):{},ab=uBg.bgData||cfg.appBgData||"",op=uBg.bgData?(uBg.opacity??.86):.86;document.documentElement.style.setProperty("--bg-overlay-alpha",op);const l=$("appBgLayer"),o=$("appBgOverlay");if(ab){l.style.backgroundImage=`url("${ab}")`;l.style.display="block";o.style.display="block";}else{l.style.display="none";o.style.display="none";}}
+
+  function getConfig(){const s=localStorage.getItem(KEYS.CONFIG);if(!s)return JSON.parse(JSON.stringify(DEFAULT_CONFIG));try{const p=JSON.parse(s);return{...DEFAULT_CONFIG,...p,creator:{...DEFAULT_CONFIG.creator,...(p.creator||{})}};}catch{return JSON.parse(JSON.stringify(DEFAULT_CONFIG));}}
+  function saveConfig(cfg,st=true){if(st)cfg.updatedAt=Date.now();localStorage.setItem(KEYS.CONFIG,JSON.stringify(cfg));applyCreatorConfig();applyAppLogos();}
+  function getEffectiveCloudUrl(){return(getConfig().cloudDbUrl||CREATOR_CLOUD_URL||"").trim().replace(/\/+$/,"");}
+
+  async function syncFromCloud(manual=false){
+    const db=getEffectiveCloudUrl();if(!db||!navigator.onLine)return;
+    try{
+      const r=await fetch(db+"/mutuagri_creator_config.json?t="+Date.now());if(!r.ok)return;
+      const rem=await r.json();
+      if(rem&&typeof rem==="object"){
+        const lc=getConfig(),isFirstRun=!localStorage.getItem("mutuagri_app_initialized");
+        if(isFirstRun){
+          localStorage.setItem("mutuagri_app_initialized","true");
+          saveConfig({...DEFAULT_CONFIG,...rem,cloudDbUrl:db},false);initCommoditySelectors();return;
+        }
+        const isNewer=(rem.updatedAt||0)>(lc.updatedAt||0);
+        if(isNewer&&!isCreatorUnlocked&&(rem.forceUpdate!==false)){showMandatoryUpdateModal(rem);return;}
+        if(isNewer||manual){
+          saveConfig({...DEFAULT_CONFIG,...rem,cloudDbUrl:db},false);pendingCloudUpdate=null;$("mandatoryUpdateModal").classList.remove("open");initCommoditySelectors();if(manual)showToast("Sinkron versi terbaru!");
+        }
+      }
+    }catch(e){if(manual)showToast("Gagal sync: "+e.message);}
+  }
+
+  async function pushConfigToCloud(sil=false){
+    if(!isCreatorUnlocked)return requestCreatorAccess();const db=getEffectiveCloudUrl();if(!db||!navigator.onLine)return;
+    const cfg=getConfig();cfg.updatedAt=Date.now();saveConfig(cfg,false);
+    try{await fetch(db+"/mutuagri_creator_config.json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(cfg)});playAlertBeep(880,0.2);showToast("☁️ Berhasil diterbitkan!");}catch(e){showToast("Gagal: "+e.message);}
+  }
+
+  function darkenHex(hex,amt=45){let c=hex.replace("#","");if(c.length===3)c=c.split("").map(x=>x+x).join("");const n=parseInt(c,16);return"#"+((1<<24)+(Math.max(0,(n>>16)-amt)<<16)+(Math.max(0,((n>>8)&255)-amt)<<8)+Math.max(0,(n&255)-amt)).toString(16).slice(1);}
+  function applyCreatorConfig(){
+    const cfg=getConfig(),r=document.documentElement.style;
+    r.setProperty("--blue-royal",cfg.primaryColor);r.setProperty("--navy-deep",darkenHex(cfg.primaryColor,35));r.setProperty("--blue-electric",cfg.secondaryColor);r.setProperty("--gold-rich",cfg.accentColor);r.setProperty("--gold-bright",cfg.accentColor);
+    applyBackgroundLayer();
+    const th=`${escapeHtml(cfg.appNameMain)} <span>${escapeHtml(cfg.appNameAccent)}</span>`;
+    ["hdrBrandTitle","authBrandTitle","splashBrandTitle"].forEach(id=>$(id).innerHTML=th);
+    $("splashSubText").textContent=cfg.splashSubtitle;$("hdrBrandSub").textContent=cfg.appSubtitle;
+    $("authIdentityPill").textContent=`Agritech Cerdas • ${cfg.appSubtitle} ${cfg.appVersion}`;
+    $("homeHeroDesc").textContent=cfg.heroDesc;
+    renderMenuCards();applyDevCustomCode();renderCreatorSection();renderGuideSteps();
+  }
+
+  function showSplashScreen(d=1500){const cfg=getConfig();if(cfg.splashEnabled===false)return;const sp=$("splashOverlay");sp.style.opacity="1";sp.classList.add("show");setTimeout(()=>{sp.style.opacity="0";setTimeout(()=>sp.classList.remove("show"),380);},d);}
+  function previewSplashScreen(){saveStudioMedia(false);showSplashScreen(1800);}
+  function updateCreatorModeUI(){$("creatorActiveBar").classList.toggle("show",isCreatorUnlocked);if($("btnAddManualHistory"))$("btnAddManualHistory").style.display=isCreatorUnlocked?"inline-flex":"none";}
+  function requestCreatorAccess(){const lockEmail=(getConfig().devEmailLock||"").trim().toLowerCase();if(lockEmail&&(!currentUser||currentUser.email.toLowerCase()!==lockEmail)){showToast("Akses dikunci.");return;}if(isCreatorUnlocked)openCreatorStudio();else{$("creatorPinInput").value="";$("pinModal").classList.add("open");}}
+  function closePinModal(){$("pinModal").classList.remove("open");}
+  function verifyCreatorPin(e){e.preventDefault();if(simpleHash($("creatorPinInput").value.trim())===getConfig().pinHash){isCreatorUnlocked=true;closePinModal();updateCreatorModeUI();openCreatorStudio();playAlertBeep(880,0.2);showToast("Hak Pengembang Aktif!");}else showToast("PIN salah!");}
+  function lockCreatorMode(){isCreatorUnlocked=false;updateCreatorModeUI();closeCreatorStudio();showToast("Mode Pengembang dikunci.");}
+
+  function renderStudioMediaRows(){$("studioMediaRows").innerHTML=MEDIA_SLOTS.map(s=>`<div class="media-row"><img id="prev-${s.key}" class="media-thumb" src="" alt="" /><div style="flex:1;"><div class="fl" style="margin-bottom:3px;">${s.label}</div><input type="file" accept="image/*" style="font-size:.75rem;width:100%;" onchange="startCropUpload(event,'${s.key}',${s.w},${s.h})" /></div></div>`).join("");}
+  function openCreatorStudio(){
+    if(!isCreatorUnlocked)return requestCreatorAccess();const cfg=getConfig();renderStudioMediaRows();
+    $("edCloudUrl").value=cfg.cloudDbUrl||"";$("edCloudSensorUrl").value=cfg.iotSensorUrl||"";$("edAnnouncement").value=cfg.announcement||"";$("edForceUpdate").checked=cfg.forceUpdate!==false;
+    $("edAppMain").value=cfg.appNameMain;$("edAppAccent").value=cfg.appNameAccent;$("edAppSub").value=cfg.appSubtitle;$("edAppVer").value=cfg.appVersion;$("edHeroDesc").value=cfg.heroDesc;
+    $("edColPrimary").value=cfg.primaryColor;$("edColSecond").value=cfg.secondaryColor;$("edColAccent").value=cfg.accentColor;
+    $("edCustomCss").value=cfg.customCss||"";$("edCustomJs").value=cfg.customJs||"";$("edCrName").value=cfg.creator.name;$("edCrRole").value=cfg.creator.role;$("edDevEmailLock").value=cfg.devEmailLock||"";
+    refreshMediaThumbnails();switchStudioTab("cloud");$("creatorStudioModal").classList.add("open");
+  }
+  function closeCreatorStudio(){$("creatorStudioModal").classList.remove("open");}
+  function switchStudioTab(tab){["cloud","theme","media","comm","addfeat","code","system"].forEach(t=>{$("stTab-"+t).classList.toggle("active",t===tab);$("stPane-"+t).style.display=t===tab?"block":"none";});}
+  function refreshMediaThumbnails(){const cfg=getConfig();MEDIA_SLOTS.forEach(s=>{const el=$("prev-"+s.key);if(el)el.src=cfg[s.key]||ASSETS.LOGO;});if($("prev-creatorPhotoData"))$("prev-creatorPhotoData").src=cfg.creator.photoData||ASSETS.CREATOR;}
+  function clearCreatorPhoto(){const c=getConfig();c.creator.photoData="";saveConfig(c);refreshMediaThumbnails();showToast("Dihapus.");}
+  function saveStudioMedia(p=false){const c=getConfig();c.bgOverlayOpacity=parseFloat($("edBgOpacity").value);saveConfig(c);if(p)showToast("Disimpan!");}
+  function saveAndPublishCloud(){const c=getConfig();c.cloudDbUrl=$("edCloudUrl").value.trim().replace(/\/+$/,"");c.iotSensorUrl=$("edCloudSensorUrl").value.trim();c.announcement=$("edAnnouncement").value.trim();c.forceUpdate=$("edForceUpdate").checked;c.updatedAt=Date.now();saveConfig(c);pushConfigToCloud();}
+  function saveStudioThemeAndFonts(){const c=getConfig();c.appNameMain=$("edAppMain").value.trim()||"MutuAgri";c.appNameAccent=$("edAppAccent").value.trim()||"Ai";c.appSubtitle=$("edAppSub").value.trim();c.appVersion=$("edAppVer").value.trim();c.heroDesc=$("edHeroDesc").value.trim();c.primaryColor=$("edColPrimary").value;c.secondaryColor=$("edColSecond").value;c.accentColor=$("edColAccent").value;saveConfig(c);showToast("Disimpan!");}
+
+  function addOrUpdateCommodity(){const cat=$("edCommCat").value.trim()||"Komoditas",name=$("edCommName").value.trim();if(!name)return;const c=getConfig(),db=JSON.parse(JSON.stringify(getCommoditiesDB()));if(!db[cat])db[cat]=[];db[cat].push({id:name.toLowerCase().replace(/[^a-z0-9]+/g,"_"),name,maxKA:parseFloat($("edCommMaxKA").value),minKA:0,maxDam:parseFloat($("edCommMaxDam").value),maxMold:1,tempMin:parseFloat($("edCommTMin").value),tempMax:parseFloat($("edCommTMax").value),rhMax:parseFloat($("edCommRHMax").value),tempOpt:"25°C",rhOpt:"< 70%",pests:$("edCommPests").value.trim()});c.commoditiesDb=db;saveConfig(c);initCommoditySelectors();showToast("Komoditas ditambah!");}
+  function saveCustomFeature(){const t=$("cfTitle").value.trim();if(!t)return;const c=getConfig(),list=c.customFeatures||[];list.push({id:"cf_"+Date.now(),targetScreen:$("cfTarget").value,icon:$("cfIcon").value.trim()||"✨",title:t,subtitle:$("cfSub").value.trim(),contentHtml:$("cfHtml").value});c.customFeatures=list;saveConfig(c);showToast("Fitur dipasang!");}
+  function saveStudioProgramCode(p=false){const c=getConfig();c.customCss=$("edCustomCss").value;c.customJs=$("edCustomJs").value;saveConfig(c);if(p)showToast("Kode diterapkan!");}
+  function downloadAppHtml(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["<!DOCTYPE html>\n"+document.documentElement.outerHTML],{type:"text/html"}));a.download="MutuAgri_Ai_"+new Date().toISOString().slice(0,10)+".html";a.click();}
+
+  function saveStudioCreator(p=false){const c=getConfig();c.creator.name=$("edCrName").value.trim()||"Bambang Irawan";c.creator.role=$("edCrRole").value.trim();saveConfig(c);if(p)showToast("Biodata disimpan!");}
+  function saveDevSecurity(){const c=getConfig(),em=$("edDevEmailLock").value.trim().toLowerCase(),np=$("edNewPin").value.trim();c.devEmailLock=em;if(np&&np.length>=4)c.pinHash=simpleHash(np);saveConfig(c);showToast("Keamanan diperbarui!");}
+
+  function getCreatorHtml(){
+    const cfg=getConfig(),c=cfg.creator;
+    return `<div class="creator-banner" style="background:linear-gradient(135deg,var(--navy-deep),var(--blue-royal));"><div class="creator-photo-wrap"><img class="creator-photo" src="${escapeAttr(c.photoData||ASSETS.CREATOR)}" alt="${escapeAttr(c.name)}" onerror="this.onerror=null;this.src=ASSETS.CREATOR;"/></div><div class="creator-text-col"><div style="font-size:.7rem;font-weight:800;color:#7DD3FC;">Profil Pengembang</div><div class="creator-name">${escapeHtml(c.name)}</div><div class="creator-role">${escapeHtml(c.role)}</div></div></div><div class="edu-timeline">${(c.education||[]).map(e=>`<div class="edu-item edu-${e.color||'uni'}"><span class="edu-dot"></span><div class="edu-level">${escapeHtml(e.level)}</div><div class="edu-school">${escapeHtml(e.school)}</div><div class="edu-detail">${escapeHtml(e.detail)}</div></div>`).join("")}</div>`;
+  }
+  function renderCreatorSection(){if($("aboutDeveloperContent"))$("aboutDeveloperContent").innerHTML=getCreatorHtml();}
+  function renderGuideSteps(){if($("guideStepsContainer"))$("guideStepsContainer").innerHTML=(getConfig().guideSteps||[]).map((s,i)=>`<div class="guide-step"><div class="step-num">${i+1}</div><div><strong>${escapeHtml(s.title)}</strong><p class="muted">${escapeHtml(s.desc)}</p></div></div>`).join("");}
+
+  function openEditHistoryModal(id){
+    if(!isCreatorUnlocked)return requestCreatorAccess();
+    if(id){
+      const i=getUserHistory(currentUser.id).find(r=>r.id===id);if(!i)return;
+      $("ehId").value=i.id;$("ehProdName").value=i.commodity?.productName||"Komoditas";
+      $("ehM0").value=i.inputs.moisture;$("ehTemp").value=i.inputs.temp;$("ehRH").value=i.inputs.rh;$("ehDays").value=i.inputs.days;
+      $("ehMf").value=i.outputs.finalMoisture;$("ehDam").value=i.outputs.damagedSeeds;$("ehMold").value=i.outputs.moldSeeds;$("ehGrade").value=String(i.outputs.gradeCode);
+    }else{
+      $("ehId").value="";$("ehProdName").value="Jagung";$("ehM0").value="15";$("ehTemp").value="28";$("ehRH").value="70";$("ehDays").value="30";$("ehMf").value="13.8";$("ehDam").value="1.8";$("ehMold").value="0.7";$("ehGrade").value="1";
+    }
+    $("editHistoryModal").classList.add("open");
+  }
+  function closeEditHistoryModal(){$("editHistoryModal").classList.remove("open");}
+  function saveEditedHistory(e){
+    e.preventDefault();
+    const id=$("ehId").value,pName=$("ehProdName").value.trim()||"Komoditas",M0=parseFloat($("ehM0").value),T=parseFloat($("ehTemp").value),RH=parseFloat($("ehRH").value),days=parseInt($("ehDays").value,10),Mf=parseFloat($("ehMf").value),dam=parseFloat($("ehDam").value),mold=parseFloat($("ehMold").value),gc=parseInt($("ehGrade").value,10),gl={1:"Mutu I",2:"Mutu II",3:"Mutu III",4:"Mutu IV"},h=getUserHistory(currentUser.id),comm={category:"Biji-bijian",productId:"jagung",productName:pName,spec:getCommoditiesDB()["Biji-bijian / Serealia"][0]},out=classifyQualityBySpec(comm,Mf,dam,mold,T,RH,days);out.gradeCode=gc;out.gradeLabel=gl[gc];
+    if(id){const idx=h.findIndex(r=>r.id===id);if(idx!==-1){h[idx].commodity.productName=pName;h[idx].inputs={moisture:M0,temp:T,rh:RH,days};h[idx].outputs=out;}}
+    else{h.unshift({id:"pred_"+Date.now(),timestamp:new Date().toISOString(),source:"Manual",commodity:comm,inputs:{moisture:M0,temp:T,rh:RH,days},outputs:out});}
+    saveUserHistory(currentUser.id,h);closeEditHistoryModal();renderHistoryList();renderDashboard();showToast("Tersimpan!");
+  }
+
+  function showToast(m){const e=$("toast");e.textContent=m;e.classList.add("show");clearTimeout(window._tt);window._tt=setTimeout(()=>e.classList.remove("show"),3200);}
+  function getUsers(){return JSON.parse(localStorage.getItem(KEYS.USERS)||"[]");}
+  function saveUsers(u){localStorage.setItem(KEYS.USERS,JSON.stringify(u));}
+  function getUserHistory(u){return JSON.parse(localStorage.getItem(KEYS.HISTORY_PREFIX+u)||"[]");}
+  function saveUserHistory(u,l){localStorage.setItem(KEYS.HISTORY_PREFIX+u,JSON.stringify(l));}
+  function getUserSettings(u){return JSON.parse(localStorage.getItem(KEYS.SETTINGS_PREFIX+u)||JSON.stringify({geminiApiKey:"",geminiModel:"gemini-3.8-flash"}));}
+  function saveUserSettings(u,s){localStorage.setItem(KEYS.SETTINGS_PREFIX+u,JSON.stringify(s));}
+  function formatDateID(iso){return new Date(iso).toLocaleString("id-ID",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});}
+  function escapeHtml(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\n/g,"<br>");}
+  function escapeHtmlText(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+  function escapeAttr(s){return String(s||"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+
+  function applyAppLogos(){
+    const c=getConfig(),s=c.globalLogoData||ASSETS.LOGO,e=c.errorImageData||ASSETS.ERROR_IMG;
+    ["headerLogo","authLogo","splashLogo"].forEach(id=>{const i=$(id);if(i){i.onerror=function(){this.onerror=null;this.src=e;};i.src=s;}});
+    const utsEl=$("headerLogoUts");if(utsEl)utsEl.src=c.toolbarCampusLogoData||ASSETS.UTS;
+    const tipEl=$("headerLogoTip");if(tipEl)tipEl.src=c.toolbarProdiLogoData||ASSETS.TIP;
+  }
+  
+  function updateNetworkUI(){
+    const on=navigator.onLine,dot=$("logoNetDot");
+    if(dot){if(on)dot.classList.remove("offline");else dot.classList.add("offline");}
+    refreshAICardStatus();
+  }
+  window.addEventListener("online",()=>{updateNetworkUI();syncFromCloud(false);});
+  window.addEventListener("offline",updateNetworkUI);
+
+  function switchAuthTab(t){const l=t==="login";$("tabLogin").classList.toggle("active",l);$("tabRegister").classList.toggle("active",!l);$("loginForm").style.display=l?"block":"none";$("registerForm").style.display=l?"none":"block";}
+  function handleRegister(e){
+    e.preventDefault();
+    const n=$("regName").value.trim(),em=$("regEmail").value.trim().toLowerCase(),pw=$("regPassword").value,org=$("regOrg").value.trim(),us=getUsers();
+    if(us.some(u=>u.email===em)){showToast("Email sudah terdaftar.");switchAuthTab("login");return;}
+    const nu={id:"usr_"+Date.now(),name:n,email:em,org,photoData:"",passwordHash:simpleHash(pw),createdAt:new Date().toISOString()};
+    us.push(nu);saveUsers(us);localStorage.setItem(KEYS.SESSION,nu.id);currentUser=nu;enterApp();playAlertBeep(880,0.2);showToast("Selamat datang, "+n);
+  }
+  function handleLogin(e){
+    e.preventDefault();
+    const em=$("loginEmail").value.trim().toLowerCase(),pw=$("loginPassword").value,f=getUsers().find(u=>u.email===em&&u.passwordHash===simpleHash(pw));
+    if(!f){showToast("Email atau password salah.");return;}
+    localStorage.setItem(KEYS.SESSION,f.id);currentUser=f;enterApp();playAlertBeep(880,0.2);showToast("Selamat datang, "+f.name);
+  }
+  function handleLogout(){
+    stopAutoSensor();stopLiveCamera();localStorage.removeItem(KEYS.SESSION);
+    currentUser=null;activePrediction=null;isCreatorUnlocked=false;activeSubScreen=null;activeParentScreen="home";
+    $("menuCardResult").style.display="none";$("menuCardAI").style.display="none";$("sensorLiveResultBox").style.display="none";
+    updateCreatorModeUI();applyBackgroundLayer();$("appHeader").style.display="none";
+    $("mainContent").classList.add("auth-mode");showOnlyScreen("auth");$("loginForm").reset();
+    showToast("Anda telah logout.");
+  }
+  function enterApp(){
+    $("appHeader").style.display="flex";$("mainContent").classList.remove("auth-mode");
+    applyCreatorConfig();renderUserAvatars();updateCreatorModeUI();navTo("home",false);syncFromCloud(false);
+  }
+  function showOnlyScreen(n){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));const el=$("screen-"+n);if(el)el.classList.add("active");}
+  
+  function renderDashboard(){
+    if(!currentUser)return;
+    const hr=new Date().getHours();let g="Selamat Malam,";if(hr>=4&&hr<11)g="Selamat Pagi,";else if(hr>=11&&hr<15)g="Selamat Siang,";else if(hr>=15&&hr<18)g="Selamat Sore,";
+    $("greetingTime").textContent=g;$("greetingName").textContent=currentUser.name+(currentUser.org?" • "+currentUser.org:"");
+    renderUserAvatars();
+    const h=getUserHistory(currentUser.id),t=h.length,st=getUserStock(currentUser.id);
+    $("statTotalPred").textContent=t;
+    const pSub=$("predictStockBadgeSub"),pMain=$("predictStockBadge");
+    if(pSub)pSub.textContent=st.length+" Lot";if(pMain)pMain.textContent=st.length+" Lot";
+    $("histCountBadge").textContent=t;
+    if(t>0){
+      $("statAvgMoisture").textContent=(h.reduce((s,i)=>s+(i.outputs?.finalMoisture||0),0)/t).toFixed(1)+"%";
+      $("statGoodGrade").textContent=Math.round((h.filter(i=>(i.outputs?.gradeCode||4)<=2).length/t)*100)+"%";
+      $("statTotalAI").textContent=h.filter(i=>!!i.aiAnalysis).length;
+    }else{
+      $("statAvgMoisture").textContent="-";$("statGoodGrade").textContent="0%";$("statTotalAI").textContent="0";
+    }
+    renderWarehouseNotifs();
+  }
+  function loadProfileForm(){
+    if(!currentUser)return;
+    $("profName").value=currentUser.name;$("profEmail").value=currentUser.email;$("profOrg").value=currentUser.org||"";$("profNewPass").value="";
+    renderUserAvatars();
+    const s=getUserSettings(currentUser.id);
+    $("geminiKeyInput").value=s.geminiApiKey||"";$("geminiModelSelect").value=s.geminiModel||"gemini-3.8-flash";
+    const u=getUserBgSettings(currentUser.id),op=u.opacity??getConfig().bgOverlayOpacity??.86;
+    $("userBgOpacity").value=op;$("userBgOpVal").textContent=Math.round(op*100)+"%";
+    updateApiKeyBadge();updateCreatorModeUI();
+  }
+  function updateApiKeyBadge(){
+    const v=$("geminiKeyInput")?.value.trim()||"",cls=v.length>10?"badge badge-good":"badge badge-warn",txt=v.length>10?"Tersimpan":"Belum Diisi";
+    ["apiKeyStatusBadge","apiKeyStatusBadgeSub"].forEach(id=>{const b=$(id);if(b){b.className=cls;b.textContent=txt;}});
+  }
+  function handleUpdateProfile(e){
+    e.preventDefault();
+    const n=$("profName").value.trim(),em=$("profEmail").value.trim().toLowerCase(),org=$("profOrg").value.trim(),np=$("profNewPass").value,us=getUsers();
+    if(us.some(u=>u.email===em&&u.id!==currentUser.id)){showToast("Email sudah dipakai.");return;}
+    const idx=us.findIndex(u=>u.id===currentUser.id);
+    if(idx!==-1){
+      us[idx].name=n;us[idx].email=em;us[idx].org=org;
+      if(np.length>=6)us[idx].passwordHash=simpleHash(np);
+      saveUsers(us);currentUser=us[idx];$("profNewPass").value="";renderDashboard();renderProfileView();showToast("Profil diperbarui!");
+    }
+  }
+  function saveGeminiSettings(){
+    saveUserSettings(currentUser.id,{geminiApiKey:$("geminiKeyInput").value.trim(),geminiModel:$("geminiModelSelect").value});
+    updateApiKeyBadge();refreshAICardStatus();showToast("API Key & Model Gemini disimpan!");
+  }
+  function toggleShowApiKey(){const i=$("geminiKeyInput");i.type=i.type==="password"?"text":"password";}
+
+  function initApp(){
+    initCommoditySelectors();applyCreatorConfig();applyAppLogos();updateNetworkUI();showSplashScreen(1500);
+    const sid=localStorage.getItem(KEYS.SESSION);
+    if(sid){const f=getUsers().find(u=>u.id===sid);if(f){currentUser=f;enterApp();return;}}
+    showOnlyScreen("auth");syncFromCloud(false);
+  }
+  initApp();
+</script>
+</body>
+</html>
+```
